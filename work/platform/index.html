@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Centralized App platform · Joel Lee</title>
-<meta name="description" content="How Joel Lee set up and runs a self-hosted ShinyProxy platform that puts an organization's internal analytics apps behind one sign-in.">
+<title>One sign-in for 15+ analytics apps · Joel Lee</title>
+<meta name="description" content="I brought the apps together in ShinyProxy and set up access by group. Now people sign in once and see the apps available to them.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../case-study.css">
 <style>
-  /* The server is a frame around the parts it hosts; manual steps are dashed. */
+  /* The frame groups the platform's controls and containers. */
   .node.frame-box rect { fill: none; stroke: var(--hair); }
   .node.frame-box .k { fill: var(--ink-2); font-size: 12.5px; font-weight: 700; }
   .node.manual rect { stroke-dasharray: 4 3; }
@@ -34,14 +34,12 @@
 <body>
 <div class="band"><div class="page">
   <nav class="top" aria-label="Site">
-    <a class="back" href="../../"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H2M6 3L2 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>All systems</a>
+    <a class="back" href="../../#work"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H2M6 3L2 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>All systems</a>
   </nav>
   <div class="hero">
     <header class="intro">
-      <h1>Centralized App platform</h1>
-      <p class="used">80 users a month</p>
-      <p class="lede">Hundreds of accounts reach 15–20 internal analytics apps through one sign-in, instead of a scattered set of links.</p>
-      <p class="meta">Live. I set up the server, containerized every app on it, and run the platform.</p>
+      <h1>One sign-in for 15+ analytics apps</h1>
+      <p class="lede">I put 15+ analytics apps on one platform so my colleagues could find them all in one place. To save capacity, I kept each app shut down until someone needed it. That left people waiting every time they opened one.</p>
     </header>
     <div class="motif motif-platform-c" aria-hidden="true"><svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
   <line class="ground m-draw" x1="40" y1="330" x2="440" y2="330" style="--d:0"/>
@@ -60,9 +58,9 @@
     <figure class="fig">
       <div class="frame">
         <svg viewBox="0 0 652 486" role="img" aria-labelledby="arch-title">
-          <title id="arch-title">Architecture: users sign in once to ShinyProxy on a self-hosted server. ShinyProxy has Podman start an app's container when someone opens it and stop it after logout or inactivity. Frequently used read-only apps run in a shared container. A monitoring app stores and reads ShinyProxy logs through PostgreSQL, and SQL databases are backed up weekly.</title>
+          <title id="arch-title">Users sign in once to ShinyProxy. ShinyProxy has Podman start an app's container when someone opens it and stop it after logout or inactivity. Frequently used read-only apps run in a shared container. A monitoring app stores and reads ShinyProxy logs through PostgreSQL, and SQL databases are backed up weekly.</title>
 
-          <g class="node frame-box" data-node="server"><rect x="24" y="96" width="432" height="356"/><text class="k" x="36" y="116">Self-hosted server</text></g>
+          <g class="node frame-box" data-node="platform"><rect x="24" y="96" width="432" height="356"/><text class="k" x="36" y="116">App platform</text></g>
 
           <g class="edge" data-link="users proxy"><path d="M240 76V128"/><path class="head" d="M235.5 128L240 136L244.5 128Z"/></g>
           <g class="edge" data-link="proxy podman"><path d="M240 212V240"/><path class="head" d="M235.5 240L240 248L244.5 240Z"/></g>
@@ -88,61 +86,28 @@
     </figure>
 
     <div class="text">
-      <section data-nodes="users proxy" aria-labelledby="problem">
-        <h2 id="problem">The problem</h2>
-        <p>Internal analytics apps were scattered across separate links. There was no shared way to give people access, track usage or deploy, so finding the right app meant knowing the right link.</p>
-        <p>Version control was limited or absent, so there was no common record of how each app changed.</p>
+      <section data-nodes="platform users proxy podman session" aria-labelledby="why-the-apps-took-time-to-open">
+        <h2 id="why-the-apps-took-time-to-open">Why the apps took time to open</h2>
+        <p>My colleagues used to need a separate link for each app. I brought the apps together in <span class="term" data-node="proxy">ShinyProxy</span> and set up access by group. Now people sign in once and see the apps available to them.</p>
+        <p>I packaged each app with the software it needs in a container. When someone clicked an app, <span class="term" data-node="podman">Podman</span> had to start a fresh container before they could use it. Once they logged out or went idle, Podman shut it down.</p>
       </section>
 
-      <section data-nodes="" aria-labelledby="owned">
-        <h2 id="owned">What I owned</h2>
-        <p>The whole SDLC. I set up the self-hosted server, containerized every app it hosts, and configured ShinyProxy, including who can open which app. I also introduced the Git workflow, built the monitoring app and set up weekly database backups.</p>
+      <section data-nodes="platform podman session shared" aria-labelledby="which-apps-were-worth-keeping-ready">
+        <h2 id="which-apps-were-worth-keeping-ready">Which apps were worth keeping ready?</h2>
+        <p>Keeping every app running would have tied up resources even when nobody was using them. I checked the usage logs and kept the busiest apps ready to open. The others still start on demand.</p>
+        <p>Then I looked at what happens when several people open the same app. Did everyone need their own running copy? For busy <span class="term" data-node="shared">read-only apps</span>, I let people share one. They can’t change the underlying data, and their sessions stay separate.</p>
       </section>
 
-      <section data-nodes="" aria-labelledby="how">
-        <h2 id="how">How it works</h2>
-        <div class="step" data-nodes="users proxy">
-          <h3>One sign-in, access by group</h3>
-          <p>Everyone signs in once to <span class="term" data-node="proxy">ShinyProxy</span> and sees the apps their group is allowed to open. Group access for every app lives in one configuration, so access is managed in one place.</p>
-        </div>
-        <div class="step" data-nodes="proxy podman session">
-          <h3>Containers only while someone is working</h3>
-          <p>Each of the 15–20 apps runs in its own container. When someone opens an app, ShinyProxy has <span class="term" data-node="podman">Podman</span> start its container. After the user logs out or goes inactive, the container stops, so idle apps hold no server resources. The most-used apps keep warm containers ready, so they open without the usual start-up wait.</p>
-        </div>
-        <div class="step" data-nodes="podman shared">
-          <h3>Shared containers for busy read-only apps</h3>
-          <p>Frequently used read-only apps run in a <span class="term" data-node="shared">shared container</span>. Concurrent users of one of those apps share a container instead of each starting their own to reduce resource usage.</p>
-        </div>
-      </section>
-
-      <section data-nodes="" aria-labelledby="decisions">
-        <h2 id="decisions">Decisions</h2>
-        <div class="step" data-nodes="podman session">
-          <h3>Warm containers for the busiest apps</h3>
-          <p>Starting every app on demand saves server capacity, but people wait while the container starts. I monitored which apps were used most and gave those warm containers through ShinyProxy’s pre-initialization feature.</p>
-          <p class="run"><b>Trade-off.</b> A warm container holds resources even when no one is using it, so I keep them only for the busiest apps. The rest still use nothing when idle.</p>
-        </div>
-        <div class="step" data-nodes="shared podman">
-          <h3>Share containers only for read-only apps</h3>
-          <p>One container per user is the safe default, but it multiplies load when many people open the same app. For frequently used read-only apps, I let concurrent users share one container.</p>
-          <p class="run"><b>Trade-off.</b> Sharing is only safe when one user cannot affect another, so I share containers only for read-only apps that hold no state between users, and Shiny keeps each user’s session separate on the app’s server. Sharing has caused no problems so far.</p>
-        </div>
-      </section>
-
-      <section data-nodes="users session shared" aria-labelledby="evidence">
-        <h2 id="evidence">Evidence</h2>
-        <ul>
-          <li>300 provisioned accounts</li>
-          <li>80 users a month</li>
-          <li>15–20 containerized apps hosted</li>
-        </ul>
+      <section data-nodes="users proxy monitor postgres backup" aria-labelledby="keeping-it-running">
+        <h2 id="keeping-it-running">Keeping it running</h2>
+        <p>The platform now has 300 accounts and 80 monthly users. When someone reports a problem, I can trace what happened in the <span class="term" data-node="monitor">monitoring app</span> I built around the platform logs. I also set up <span class="term" data-node="backup">weekly database backups</span>.</p>
       </section>
     </div>
   </main>
 
   <nav class="next" aria-label="Next case study">
     <span>Next</span>
-    <a href="../gpu/">Local inference stack <svg width="20" height="20" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <a href="../gpu/">Which AI models are worth paying for? <svg width="20" height="20" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
   </nav>
 
   <footer>
@@ -150,7 +115,7 @@
     <nav aria-label="Footer">
       <a href="https://www.linkedin.com/in/joellee3433b221a" rel="noopener">LinkedIn</a>
       <a href="mailto:cryptic912@gmail.com">Email</a>
-      <a href="../../">All systems</a>
+      <a href="../../#work">All systems</a>
       <button class="theme" type="button" id="theme"></button>
     </nav>
   </footer>

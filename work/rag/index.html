@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agentic RAG assistant · Joel Lee</title>
-<meta name="description" content="How Joel Lee built, measured and simplified a live retrieval-augmented assistant used by teams across APAC.">
+<title>Why I removed an AI agent from our research assistant · Joel Lee</title>
+<meta name="description" content="I thought a second opinion would help our research assistant pick better sources. But the extra AI agent made researchers wait longer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -12,17 +12,17 @@
 <style>
   /* Hero motif, version B of the animations review (docs/prototypes/archive/animations-review). */
   .motif-rag-b text { font-family: "Schibsted Grotesk", system-ui, sans-serif; }
-  .motif-rag-b .name { fill: var(--band-muted); font-size: 12px; }
+  .motif-rag-b .name { fill: var(--band-muted); }
   .motif-rag-b .name.lead { fill: var(--band-fg); font-weight: 500; }
   .motif-rag-b .track { stroke: var(--band-faint); stroke-width: 1; }
   .motif-rag-b .tick { stroke: var(--band-faint); stroke-width: 1; }
-  .motif-rag-b .tick-t, .motif-rag-b .cap { fill: var(--band-muted); font-size: 11px; }
+  .motif-rag-b .tick-t, .motif-rag-b .cap { fill: var(--band-muted); }
   .motif-rag-b .dot { fill: var(--band-fg); animation: ragb-travel 900ms var(--ease-in-out) calc(var(--d) * 1ms) both; }
   .motif-rag-b .dot.lead { fill: var(--band-accent); }
   .motif-rag-b .ring { fill: none; stroke: var(--band-accent); stroke-width: 1.5; }
   .motif-rag-b .was { stroke: var(--band-muted); stroke-width: 1; stroke-dasharray: 2 2; }
   .motif-rag-b .gain { stroke: var(--band-accent); stroke-width: 1.5; }
-  .motif-rag-b .val { fill: var(--band-muted); font-size: 11px; }
+  .motif-rag-b .val { fill: var(--band-muted); }
   .motif-rag-b .val.lead { fill: var(--band-accent); font-weight: 500; }
   @keyframes ragb-travel {
     0% { opacity: 0; transform: translateX(var(--dx)); }
@@ -33,34 +33,34 @@
 <body>
 <div class="band"><div class="page">
   <nav class="top" aria-label="Site">
-    <a class="back" href="../../"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H2M6 3L2 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>All systems</a>
+    <a class="back" href="../../#work"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H2M6 3L2 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>All systems</a>
   </nav>
   <div class="hero">
     <header class="intro">
-      <h1>Agentic RAG assistant</h1>
-      <p class="used">Used by teams across APAC</p>
-      <p class="lede">Staff ask questions about sensory methods and get answers drawn from 800–1,000 pages of technical literature and internal documents, with the sources shown.</p>
-      <p class="meta">Live. I designed, built, evaluated and deployed it, and I support it in production.</p>
+      <h1>Why I removed an AI agent from our research assistant</h1>
+      <p class="lede">I thought a second opinion would help our research assistant pick better sources. But the extra AI agent made researchers wait longer, and when I tested the search without it, the scores barely changed.</p>
     </header>
     <div class="motif motif-rag-b" aria-hidden="true"><svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
-      <text class="name m-fade" x="24" y="104" style="--d:60">With evaluator</text>
-      <line class="track m-draw" x1="170" y1="100" x2="440" y2="100" style="--d:100"/>
-      <circle class="dot" cx="332" cy="100" r="5" style="--dx:-162.0px; --d:400"/>
-      <text class="val m-fade" x="348" y="90" style="--d:1300">about 0.6</text><text class="name m-fade" x="24" y="168" style="--d:140">Evaluator removed</text>
-      <line class="track m-draw" x1="170" y1="164" x2="440" y2="164" style="--d:180"/>
-      <circle class="dot" cx="332" cy="164" r="5" style="--dx:-162.0px; --d:580"/>
-      <text class="val m-fade" x="348" y="154" style="--d:1480">about 0.6</text><text class="name lead m-fade" x="24" y="232" style="--d:220">Cross-encoder reranker</text>
-      <line class="track m-draw" x1="170" y1="228" x2="440" y2="228" style="--d:260"/>
-      <line class="was m-fade" x1="332" y1="222" x2="332" y2="234" style="--d:1500"/>
-        <line class="gain m-draw" x1="332" y1="228" x2="359" y2="228" style="--d:1700"/>
-        <circle class="ring m-pop" cx="359" cy="228" r="10" style="--d:1780"/>
-      <circle class="dot lead" cx="359" cy="228" r="5" style="--dx:-189.0px; --d:760"/>
-      <text class="val lead m-fade" x="375" y="218" style="--d:1660">about 0.7</text>
-      <line class="tick m-fade" x1="170" y1="262" x2="170" y2="268" style="--d:300"/>
-      <line class="tick m-fade" x1="440" y1="262" x2="440" y2="268" style="--d:300"/>
-      <text class="tick-t m-fade" x="170" y="284" text-anchor="middle" style="--d:300">0</text>
-      <text class="tick-t m-fade" x="440" y="284" text-anchor="middle" style="--d:300">1</text>
-      <text class="cap m-fade" x="24" y="324" style="--d:1900">Precision, recall and nDCG@8 each, on synthetic, LLM-labeled questions</text>
+      <text class="name m-fade" x="24" y="90" style="--d:60">With evaluator</text>
+      <line class="track m-draw" x1="24" y1="100" x2="454" y2="100" style="--d:100"/>
+      <circle class="dot" cx="282" cy="100" r="5" style="--dx:-258px; --d:400"/>
+      <text class="val m-fade" x="298" y="90" style="--d:1300">0.6</text>
+      <text class="name m-fade" x="24" y="154" style="--d:140">Evaluator removed</text>
+      <line class="track m-draw" x1="24" y1="164" x2="454" y2="164" style="--d:180"/>
+      <circle class="dot" cx="282" cy="164" r="5" style="--dx:-258px; --d:580"/>
+      <text class="val m-fade" x="298" y="154" style="--d:1480">0.6</text>
+      <text class="name lead m-fade" x="24" y="218" style="--d:220">Cross-encoder reranker</text>
+      <line class="track m-draw" x1="24" y1="228" x2="454" y2="228" style="--d:260"/>
+      <line class="was m-fade" x1="282" y1="222" x2="282" y2="234" style="--d:1500"/>
+        <line class="gain m-draw" x1="282" y1="228" x2="325" y2="228" style="--d:1700"/>
+        <circle class="ring m-pop" cx="325" cy="228" r="10" style="--d:1780"/>
+      <circle class="dot lead" cx="325" cy="228" r="5" style="--dx:-301px; --d:760"/>
+      <text class="val lead m-fade" x="341" y="218" style="--d:1660">0.7</text>
+      <line class="tick m-fade" x1="24" y1="262" x2="24" y2="268" style="--d:300"/>
+      <line class="tick m-fade" x1="454" y1="262" x2="454" y2="268" style="--d:300"/>
+      <text class="tick-t m-fade" x="24" y="291" text-anchor="middle" style="--d:300">0</text>
+      <text class="tick-t m-fade" x="454" y="291" text-anchor="middle" style="--d:300">1</text>
+      <text class="cap m-fade" x="24" y="322" style="--d:1900">Precision@8, recall@8 and nDCG@8<tspan x="24" dy="25">on 72 synthetic, LLM-labeled questions</tspan></text>
     </svg></div>
   </div>
 </div></div>
@@ -108,78 +108,33 @@
     </figure>
 
     <div class="text">
-      <section data-nodes="" aria-labelledby="problem">
-        <h2 id="problem">The problem</h2>
-        <p>Sensory methods were scattered across long technical literature, internal documents and legacy slide decks. New colleagues had to find them for the first time, and busy ones had to recall them quickly.</p>
-        <p>The material comes in three kinds: textbooks, internal knowledge (including the slide decks) and a third type of document. A single retriever over all of it often returned chunks from the wrong kind, so I split it into three knowledge bases.</p>
-        <p>People also describe products in everyday words, while the team works in a fixed sensory vocabulary, its lexicon. New joiners don’t know the lexicon yet, and experienced colleagues still need to recall which terms fit, so a useful answer often needs that translation too.</p>
+      <section data-nodes="question clarifier retrievers" aria-labelledby="finding-the-right-source">
+        <h2 id="finding-the-right-source">Finding the right source</h2>
+        <p>My colleagues looked up sensory research methods in internal documents, old slide decks and 800+ pages of technical literature. I built an assistant that shows the <span class="term" data-node="answer">sources behind each answer</span> so they can check the method for themselves.</p>
+        <p>When I searched everything together, I kept getting passages on the right topic from the wrong kind of document. A textbook can explain a method. It can’t tell a new colleague how our team uses it.</p>
+        <p>I split the material into <span class="term" data-node="retrievers">three collections</span>. I didn’t want anyone to have to guess which one to search, so I used LangGraph to let the assistant choose. If the question is too broad, it <span class="term" data-node="clarifier">asks for more detail</span> first.</p>
       </section>
 
-      <section data-nodes="" aria-labelledby="owned">
-        <h2 id="owned">What I owned</h2>
-        <p>All of it. I designed, built, evaluated and deployed the assistant, and I support it in production. That covers the LangGraph flow, the retrieval pipeline, the Shiny for Python interface, the evaluation set, the tracing and the Podman container it runs in.</p>
-        <p>The search models run on a local inference stack, which I also set up and which has its own case study.</p>
+      <section data-nodes="retrievers hybrid rerank gpu evaluator" aria-labelledby="what-improved-the-search">
+        <h2 id="what-improved-the-search">What improved the search?</h2>
+        <p>Within each collection, the assistant looks for matches in both <span class="term" data-node="hybrid">wording and meaning</span>. A model ranks the passages it finds. I’d <span class="term" data-node="evaluator">added an agent</span> to read through them again before the assistant wrote an answer.</p>
+        <p>To see what that extra check was worth, I ran the same questions with and without the agent. I kept the ranking model the same. With so little difference in the results, I took the agent out to save time and money.</p>
+        <p>What helped was changing how the assistant ranked the passages. I replaced ColBERT with a <span class="term" data-node="rerank">cross-encoder</span>, a model that reads the question and each passage together. More of the right passages made it into the first eight results, and they ranked higher.</p>
+        <p>On 72 synthetic, LLM-labeled questions, precision@8, recall@8 and nDCG@8 each rose from 0.6 to 0.7. The questions borrowed wording from the documents, so I trust the comparison more than I’d trust those scores to predict how well the search works day to day.</p>
       </section>
 
-      <section data-nodes="" aria-labelledby="how">
-        <h2 id="how">How it works</h2>
-        <div class="step" data-nodes="question clarifier retrievers">
-          <h3>Clarify and route</h3>
-          <p>A <span class="term" data-node="clarifier">clarifier</span> reads the question and, when context is missing, asks follow-up questions and waits for the answers. It writes what it learns into structured fields in the graph’s state. Later steps read those fields, and the clarifier uses them to send the question to one of <span class="term" data-node="retrievers">three retrievers</span>, so each search stays inside one kind of document.</p>
-        </div>
-        <div class="step" data-nodes="retrievers hybrid rerank gpu">
-          <h3>Retrieve</h3>
-          <p>Each retriever has its own knowledge base and runs the same pipeline: <span class="term" data-node="hybrid">BM25 keyword search and vector search,</span> then a <span class="term" data-node="rerank">cross-encoder</span> reranks the combined results.</p>
-          <p>The embedding model and the reranker run on a <span class="term" data-node="gpu">local GPU</span>, behind one OpenAI-compatible endpoint. The app sends a warm-up request when it opens, so the 40–60 second model load happens before the first question instead of during it to reduce user-perceived latency.</p>
-        </div>
-        <div class="step" data-nodes="generator answer hybrid">
-          <h3>Answer</h3>
-          <p>The <span class="term" data-node="generator">generator</span> drafts an answer from the reranked chunks. When the draft needs more, it calls the retriever again with a rewritten or expanded query. Every answer lists the documents it drew on, so people can check the basis before they rely on it.</p>
-          <p>A separate lexicon search, also reachable from the chat with a slash command, combines embeddings with keyword search to map everyday descriptive words to the team’s lexicon. </p>
-        </div>
-        <div class="step" data-nodes="langfuse generator answer">
-          <h3>Evals</h3>
-          <p>Self-hosted <span class="term" data-node="langfuse">Langfuse</span> traces every run. An LLM judge reads the question, the retrieved chunks and the answer, and labels the answer grounded, somewhat grounded or not grounded; it asks three different models and combines the results. Users can rate answers with a thumbs up or down, stored next to the trace. Together they show when answers go wrong, without relying on anecdotes.</p>
-        </div>
-      </section>
-
-      <section data-nodes="" aria-labelledby="decisions">
-        <h2 id="decisions">Decisions</h2>
-        <div class="step" data-nodes="evaluator rerank">
-          <h3>Removed the evaluator agent</h3>
-          <p>An earlier version had an LLM agent that judged each retrieved chunk before generation. It sounds good in theory, but it added extra model calls. So I tested whether it earned them: three pipelines on the same questions, shown under Evidence. Taking it out (pipeline 1 to 2) left retrieval about where it was, so I removed it. A cross-encoder reranker (pipeline 3) then gave the gain.</p>
-          <p class="run"><b>Result.</b> Removing it took its LLM calls out of every query, cutting latency and token cost. The lesson I took: a cheaper, deterministic component beat an extra LLM step, so measure before adding agents.</p>
-        </div>
-        <div class="step" data-nodes="clarifier retrievers">
-          <h3>Routed each question to one knowledge base</h3>
-          <p>One retriever over mixed sources kept returning chunks from the wrong kind of document. Rather than ask users to know where information lives, the clarifier now routes each question for them.</p>
-        </div>
-        <div class="step" data-nodes="gpu generator langfuse">
-          <h3>Local models for search, an API for answers</h3>
-          <p>Embedding and reranking run on local hardware, so they carry no per-call fee. The generator and the judge run on an API, because writing and grading answers is where a frontier model earns its cost.</p>
-          <p class="run"><b>Trade-off.</b> The API step sends the question and the top-ranked passages outside the network, and the provider sets the price. I accepted that for the two steps where model intelligence matters most in the pipeline.</p>
-        </div>
-      </section>
-
-      <section data-nodes="hybrid rerank evaluator" aria-labelledby="evidence">
-        <h2 id="evidence">Evidence</h2>
-        <p>I compared three retrieval pipelines on the same questions. All three used the routed knowledge bases and started from hybrid search.</p>
-        <ol class="dots" aria-label="Retrieval quality by pipeline, on a scale from 0 to 1">
-          <li><span class="name">ColBERT rerank and evaluator agent<small>Pipeline 1</small></span><span class="track"><i style="left: 60%"></i><b style="left: 60%">about 0.6</b></span></li>
-          <li><span class="name">ColBERT rerank only<small>Pipeline 2</small></span><span class="track"><i style="left: 60%"></i><b style="left: 60%">about 0.6</b></span></li>
-          <li><span class="name">Cross-encoder rerank<small>Pipeline 3, now live</small></span><span class="track"><i class="on" style="left: 70%"></i><b style="left: 70%">about 0.7</b></span></li>
-        </ol>
-        <div class="scale" aria-hidden="true"><span></span><span><span>0</span><span>0.5</span><span>1</span></span></div>
-        <p>Removing the evaluator agent (pipeline 1 to 2) left precision@8, recall@8 and nDCG@8 at about 0.6. Swapping ColBERT for a cross-encoder (pipeline 2 to 3) raised each to about 0.7.</p>
-        <p class="run"><b>How far to trust it.</b> The set is 72 synthetic, LLM-labeled questions, written by an LLM in the voices of three personas derived with Ragas. Questions written from the documents reuse their wording, so the absolute scores likely run high; the comparison between pipelines is the result that matters.</p>
-        <p class="run"><b>What users say.</b> Stakeholders say methods and the team’s lexicon are now easier to find, and that the assistant gives a quick overview of which sensory test protocols are available and which lexicon to use for a project.</p>
+      <section data-nodes="generator answer langfuse" aria-labelledby="when-you-don-t-know-the-term">
+        <h2 id="when-you-don-t-know-the-term">When you don’t know the term</h2>
+        <p>How do you look up the team’s preferred term for something if you don’t know it yet? That problem came up when I spoke to a colleague about how people describe products.</p>
+        <p>I added a vocabulary search so people can start with the words they’d use in everyday conversation. Colleagues tell me it’s now easier to find the right terms and research methods for a project.</p>
+        <p>I deployed the assistant and still support it for teams in APAC. I kept a separate check on the finished answers. Three models judge whether the sources back up each answer, and I can compare their judgments with user feedback in <span class="term" data-node="langfuse">Langfuse</span>.</p>
       </section>
     </div>
   </main>
 
   <nav class="next" aria-label="Next case study">
     <span>Next</span>
-    <a href="../nlp/">Survey NLP app <svg width="20" height="20" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <a href="../records/">From 50 spreadsheets to one search <svg width="20" height="20" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
   </nav>
 
   <footer>
@@ -187,7 +142,7 @@
     <nav aria-label="Footer">
       <a href="https://www.linkedin.com/in/joellee3433b221a" rel="noopener">LinkedIn</a>
       <a href="mailto:cryptic912@gmail.com">Email</a>
-      <a href="../../">All systems</a>
+      <a href="../../#work">All systems</a>
       <button class="theme" type="button" id="theme"></button>
     </nav>
   </footer>

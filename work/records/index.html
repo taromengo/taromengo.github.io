@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Product record platform · Joel Lee</title>
-<meta name="description" content="How Joel Lee replaced 50 spreadsheets with a PostgreSQL database and a search app that cut a typical record lookup from an hour to 5–15 minutes.">
+<title>From 50 spreadsheets to one search · Joel Lee</title>
+<meta name="description" content="I built a search app that brought a typical comparison down from an estimated hour to 5–15 minutes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -24,8 +24,8 @@
 </style>
 <style>
   /* Hero motif, version B of the animations review (docs/prototypes/archive/animations-review). */
-  .motif-records-b text { font-family: "Schibsted Grotesk", system-ui, sans-serif; font-size: 11px; fill: var(--band-muted); }
-  .motif-records-b .row { font-size: 12px; fill: var(--band-fg); font-weight: 500; }
+  .motif-records-b text { font-family: "Schibsted Grotesk", system-ui, sans-serif; fill: var(--band-muted); }
+  .motif-records-b .row { fill: var(--band-fg); font-weight: 500; }
   /* Ticks are placed by their transform attribute around the dial centre, so they need the view box, not their own box. */
   .motif-records-b .track, .motif-records-b .tick { transform-box: view-box; transform-origin: 0 0; }
   .motif-records-b .track { fill: var(--band-faint); }
@@ -37,8 +37,8 @@
   .motif-records-b .hand { stroke-width: 1.5; transform-box: view-box; }
   .motif-records-b .hand.fg { stroke: var(--band-fg); animation: recordsb-sweep-before 900ms linear 200ms both; }
   .motif-records-b .hand.ac { stroke: var(--band-accent); animation: recordsb-sweep-after 400ms var(--ease-out) 1250ms both; }
-  .motif-records-b .val-ac { fill: var(--band-accent); font-size: 12px; font-weight: 500; }
-  .motif-records-b .val { fill: var(--band-fg); font-size: 12px; font-weight: 500; }
+  .motif-records-b .val-ac { fill: var(--band-accent); font-weight: 500; }
+  .motif-records-b .val { fill: var(--band-fg); font-weight: 500; }
   @keyframes recordsb-sweep-before { from { transform: rotate(0deg); } }
   @keyframes recordsb-sweep-after { from { transform: rotate(0deg); } }
 </style>
@@ -46,14 +46,12 @@
 <body>
 <div class="band"><div class="page">
   <nav class="top" aria-label="Site">
-    <a class="back" href="../../"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H2M6 3L2 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>All systems</a>
+    <a class="back" href="../../#work"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H2M6 3L2 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>All systems</a>
   </nav>
   <div class="hero">
     <header class="intro">
-      <h1>Product record platform</h1>
-      <p class="used">Used by regional teams in APAC</p>
-      <p class="lede">Finding and comparing product records now takes <span style="white-space: nowrap">5–15 minutes</span> instead of an hour.</p>
-      <p class="meta">Produced end to end, from stakeholder interviews to the database and the front end.</p>
+      <h1>From 50 spreadsheets to one search</h1>
+      <p class="lede">My colleagues knew which products they wanted to compare. What they didn’t always know was which spreadsheet to open. I built a search app that brought a typical comparison down from an estimated hour to 5–15 minutes.</p>
     </header>
     <div class="motif motif-records-b" aria-hidden="true"><svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
   <text class="row m-fade" x="130" y="58" text-anchor="middle" style="--d:40">Before</text>
@@ -64,7 +62,7 @@
   <g class="m-fade" style="--d:60"><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(3)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(9)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(15)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(21)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(27)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(33)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(39)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(45)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(51)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(57)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(63)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(69)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(75)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(81)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(87)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(93)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(99)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(105)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(111)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(117)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(123)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(129)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(135)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(141)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(147)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(153)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(159)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(165)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(171)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(177)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(183)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(189)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(195)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(201)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(207)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(213)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(219)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(225)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(231)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(237)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(243)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(249)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(255)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(261)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(267)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(273)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(279)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(285)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(291)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(297)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(303)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(309)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(315)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(321)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(327)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(333)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(339)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(345)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(351)"/><rect class="track" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(357)"/></g><rect class="tick m-fade ac" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(3)" style="--d:1250"/><rect class="tick m-fade ac" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(9)" style="--d:1276"/><rect class="tick m-fade ac" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(15)" style="--d:1302"/><rect class="tick m-fade ac" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(21)" style="--d:1328"/><rect class="tick m-fade ac" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(27)" style="--d:1354"/><rect class="tick m-fade ac soft" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(33)" style="--d:1380"/><rect class="tick m-fade ac soft" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(39)" style="--d:1406"/><rect class="tick m-fade ac soft" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(45)" style="--d:1432"/><rect class="tick m-fade ac soft" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(51)" style="--d:1458"/><rect class="tick m-fade ac soft" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(57)" style="--d:1484"/><rect class="tick m-fade ac soft" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(63)" style="--d:1510"/><rect class="tick m-fade ac soft" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(69)" style="--d:1536"/><rect class="tick m-fade ac soft" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(75)" style="--d:1562"/><rect class="tick m-fade ac soft" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(81)" style="--d:1588"/><rect class="tick m-fade ac soft" x="-1.25" y="-76" width="2.5" height="12" transform="translate(350 160) rotate(87)" style="--d:1614"/>
       <line class="hand ac" x1="350" y1="160" x2="350" y2="104" style="transform-origin:350px 160px; transform: rotate(90deg)"/>
       <circle class="hub ac" cx="350" cy="160" r="3.5"/>
-  <text class="val m-fade" x="130" y="268" text-anchor="middle" style="--d:1120">an hour</text>
+  <text class="val m-fade" x="130" y="268" text-anchor="middle" style="--d:1120">an estimated hour</text>
   <text class="val-ac m-fade" x="350" y="268" text-anchor="middle" style="--d:1660">5–15 minutes</text>
 </svg></div>
   </div>
@@ -75,7 +73,7 @@
     <figure class="fig">
       <div class="frame">
         <svg viewBox="0 0 652 680" role="img" aria-labelledby="fig-title">
-          <title id="fig-title">Top: a typical record-location and comparison task took one hour before the platform and takes 5 to 15 minutes after it. Below: 50 Excel datasets go through staging tables with cleaning and consistency checks into a PostgreSQL schema of 13 tables, reached through controlled accounts and pooled connections by a search app for non-technical users.</title>
+          <title id="fig-title">Finding and comparing records took an estimated hour before the platform and takes 5 to 15 minutes with it. 50 Excel datasets go through staging tables with cleaning and consistency checks into a PostgreSQL schema of 13 tables, reached through controlled accounts and pooled connections by a search app for non-technical users.</title>
 
           <g class="chart">
             <text class="ct" x="16" y="30">A typical record-location and comparison task</text>
@@ -127,64 +125,29 @@
     </figure>
 
     <div class="text">
-      <section data-nodes="sources before" aria-labelledby="problem">
-        <h2 id="problem">The problem</h2>
-        <p>Product and evaluated-sample records were spread across <span class="term" data-node="sources">50 Excel datasets</span>. People could not easily tell which file held what they needed.</p>
-        <p>Comparing records across projects, regions and time was harder still. A typical lookup and comparison took <span class="term" data-node="before">an estimated hour</span>.</p>
+      <section data-nodes="before sources schema app" aria-labelledby="what-people-needed-to-compare">
+        <h2 id="what-people-needed-to-compare">What people needed to compare</h2>
+        <p>When I interviewed the people who used these records, I learned that finding a product was only the first step. They wanted to follow it over time and compare results across projects and regions.</p>
+        <p>That shaped how I organized the data. I moved <span class="term" data-node="sources">50 Excel datasets</span> into <span class="term" data-node="schema">13 linked tables</span> in PostgreSQL, then built a comparison page that shows a product’s history in one place.</p>
       </section>
 
-      <section data-nodes="" aria-labelledby="owned">
-        <h2 id="owned">What I owned</h2>
-        <p>I led the project end to end. I found and interviewed the stakeholders, designed the schema, built the ingestion and the migration from Excel, set up database access, and built the app people use.</p>
+      <section data-nodes="sources staging schema" aria-labelledby="why-i-added-an-extra-step">
+        <h2 id="why-i-added-an-extra-step">Why I added an extra step</h2>
+        <p>An error in one spreadsheet could now turn up in everyone’s comparisons. I wanted to catch it before it reached the shared database.</p>
+        <p>So I added a step before publishing. New records go into a <span class="term" data-node="staging">separate set of tables</span> where I can clean them and check for inconsistencies. I also wrote instructions for an AI agent to handle some of that cleaning.</p>
       </section>
 
-      <section data-nodes="" aria-labelledby="how">
-        <h2 id="how">How it works</h2>
-        <div class="step" data-nodes="sources staging">
-          <h3>Ingest and clean</h3>
-          <p>Data from the Excel files lands first in <span class="term" data-node="staging">staging tables</span>. There it is cleaned and checked for consistency before it moves into the main database. I also wrote agent skills: reusable instructions that let an LLM agent, running on a commercial model through its API, automate parts of the cleaning.</p>
-        </div>
-        <div class="step" data-nodes="schema">
-          <h3>One relational schema</h3>
-          <p>The records live in a <span class="term" data-node="schema">PostgreSQL schema</span> of 13 tables. It uses one-to-many, many-to-one and many-to-many relationships, so a record can be compared across projects, regions and time instead of across files.</p>
-        </div>
-        <div class="step" data-nodes="access app">
-          <h3>Controlled access</h3>
-          <p>Access goes through <span class="term" data-node="access">controlled PostgreSQL user accounts</span>, and the app pools its connections through SQLAlchemy.</p>
-        </div>
-        <div class="step" data-nodes="app users after">
-          <h3>Search without SQL</h3>
-          <p>A <span class="term" data-node="app">search app</span> lets non-technical users filter records, compare them and download the raw data, without writing SQL. A comparison page follows items over time, and a dashboard shows stakeholders which categories or markets are short of data.</p>
-        </div>
-      </section>
-
-      <section data-nodes="" aria-labelledby="decisions">
-        <h2 id="decisions">Decisions</h2>
-        <div class="step" data-nodes="sources">
-          <h3>Started with stakeholder interviews</h3>
-          <p>I identified the people who worked with these records and garnered user stories through interviews. From there, I designed the platform to address two pain points: not knowing which file holds what, and not being able to easily compare across projects, regions and time.</p>
-        </div>
-        <div class="step" data-nodes="staging schema">
-          <h3>Staged the data before migrating it</h3>
-          <p>Instead of loading the spreadsheets straight into the final tables, I passed them through staging tables with cleaning and consistency checks, then migrated them to ensure dirty data is out of production.</p>
-          <p class="run"><b>Trade-off.</b> New data takes one extra step before people can use it.</p>
-        </div>
-        <div class="step" data-nodes="access app users">
-          <h3>An app in front of the database</h3>
-          <p>The users are non-technical, so they get an app rather than SQL access, and a front end makes the records easy to browse. Behind it, controlled accounts and pooled connections manage database access.</p>
-        </div>
-      </section>
-
-      <section data-nodes="before after" aria-labelledby="evidence">
-        <h2 id="evidence">Evidence</h2>
-        <p>A typical task of finding records and comparing them went from an estimated <span class="term" data-node="before">one hour</span> to <span class="term" data-node="after">5–15 minutes</span>. 50 Excel datasets now sit in one shared database.</p>
+      <section data-nodes="before after access app users" aria-labelledby="what-changed-for-the-team">
+        <h2 id="what-changed-for-the-team">What changed for the team</h2>
+        <p>Regional teams in APAC can <span class="term" data-node="app">filter records</span>, compare them side by side and download the data without writing a database query.</p>
+        <p>I also wanted people to see what was missing. I added a dashboard that shows which markets and categories have little data to compare.</p>
       </section>
     </div>
   </main>
 
   <nav class="next" aria-label="Next case study">
     <span>Next</span>
-    <a href="../platform/">Centralized App platform <svg width="20" height="20" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <a href="../mengo/">Mengo <svg width="20" height="20" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
   </nav>
 
   <footer>
@@ -192,7 +155,7 @@
     <nav aria-label="Footer">
       <a href="https://www.linkedin.com/in/joellee3433b221a" rel="noopener">LinkedIn</a>
       <a href="mailto:cryptic912@gmail.com">Email</a>
-      <a href="../../">All systems</a>
+      <a href="../../#work">All systems</a>
       <button class="theme" type="button" id="theme"></button>
     </nav>
   </footer>

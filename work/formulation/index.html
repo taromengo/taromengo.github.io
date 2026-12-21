@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Formulation optimizer · Joel Lee</title>
-<meta name="description" content="How Joel Lee built a prototype that suggests a starting formulation for eight target attributes from 40 data points.">
+<title>What can 40 trials tell us about a new formula? · Joel Lee</title>
+<meta name="description" content="The harder question was which combination of ingredients to try first. I built a prototype to see whether past trials could help us choose.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -27,8 +27,8 @@
   .motif-formulation-b .meas { animation: formb-land 320ms ease-out 1700ms both; }
   .motif-formulation-b .meas polygon { fill: none; stroke: var(--band-fg); stroke-width: 1.25; stroke-linejoin: round; }
   .motif-formulation-b .mdot { fill: none; stroke: var(--band-fg); stroke-width: 1.25; }
-  .motif-formulation-b .lab { fill: var(--band-muted); font-size: 11px; font-weight: 500; }
-  .motif-formulation-b .proto { fill: var(--band-muted); font-size: 11px; font-weight: 500; letter-spacing: 0.04em; }
+  .motif-formulation-b .lab { fill: var(--band-muted); font-weight: 500; }
+  .motif-formulation-b .proto { fill: var(--band-muted); font-weight: 500; letter-spacing: 0.04em; }
   .motif-formulation-b .key-tgt { stroke: var(--band-muted); stroke-width: 1.25; stroke-dasharray: 4 4; }
   .motif-formulation-b .key-sug { stroke: var(--band-accent); stroke-width: 1.5; }
   .motif-formulation-b .key-mes { stroke: var(--band-fg); stroke-width: 1.25; }
@@ -39,14 +39,13 @@
 <body>
 <div class="band"><div class="page">
   <nav class="top" aria-label="Site">
-    <a class="back" href="../../"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H2M6 3L2 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>All systems</a>
+    <a class="back" href="../../#work"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H2M6 3L2 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>All systems</a>
   </nav>
   <div class="hero">
     <header class="intro">
-      <h1>Formulation optimizer</h1>
-      <p class="used">Prototype from an R&amp;D rotation</p>
-      <p class="lede">Suggests a starting formulation to guide bench prototyping.</p>
-      <p class="meta">Prototype: a proof of concept from my Research Technologist rotation.</p>
+      <h1>What can 40 trials tell us about a new formula?</h1>
+      <p class="used">Prototype · Research Technologist rotation</p>
+      <p class="lede">We knew what we wanted from the product. The harder question was which combination of ingredients to try first. I built a prototype to see whether past trials could help us choose.</p>
     </header>
     <div class="motif motif-formulation-b" aria-hidden="true"><svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
   <text class="proto m-fade" x="16" y="22" style="--d:0">prototype</text>
@@ -55,7 +54,7 @@
   <polygon class="sug" points="240.0,83.3 299.7,118.3 343.7,178.0 293.4,231.4 240.0,263.8 162.2,255.8 167.0,178.0 176.6,114.6"/>
   <circle class="sdot m-pop" cx="240.0" cy="83.3" r="3" style="--d:1300"/><circle class="sdot m-pop" cx="299.7" cy="118.3" r="3" style="--d:1335"/><circle class="sdot m-pop" cx="343.7" cy="178.0" r="3" style="--d:1370"/><circle class="sdot m-pop" cx="293.4" cy="231.4" r="3" style="--d:1405"/><circle class="sdot m-pop" cx="240.0" cy="263.8" r="3" style="--d:1440"/><circle class="sdot m-pop" cx="162.2" cy="255.8" r="3" style="--d:1475"/><circle class="sdot m-pop" cx="167.0" cy="178.0" r="3" style="--d:1510"/><circle class="sdot m-pop" cx="176.6" cy="114.6" r="3" style="--d:1545"/>
   <g class="meas"><polygon points="240.0,88.4 295.2,122.8 347.5,178.0 288.0,226.0 240.0,271.4 168.5,249.5 159.4,178.0 179.4,117.4"/><circle class="mdot" cx="240.0" cy="88.4" r="2.5"/><circle class="mdot" cx="295.2" cy="122.8" r="2.5"/><circle class="mdot" cx="347.5" cy="178.0" r="2.5"/><circle class="mdot" cx="288.0" cy="226.0" r="2.5"/><circle class="mdot" cx="240.0" cy="271.4" r="2.5"/><circle class="mdot" cx="168.5" cy="249.5" r="2.5"/><circle class="mdot" cx="159.4" cy="178.0" r="2.5"/><circle class="mdot" cx="179.4" cy="117.4" r="2.5"/></g>
-  <g class="m-fade" style="--d:1900"><line class="key-tgt" x1="96" y1="340" x2="114" y2="340"/><text class="lab" x="120" y="344">target</text></g><g class="m-fade" style="--d:1900"><line class="key-sug" x1="204" y1="340" x2="222" y2="340"/><text class="lab" x="228" y="344">suggested</text></g><g class="m-fade" style="--d:1900"><line class="key-mes" x1="312" y1="340" x2="330" y2="340"/><text class="lab" x="336" y="344">bench test</text></g>
+  <g class="m-fade" style="--d:1900"><line class="key-tgt" x1="44" y1="340" x2="62" y2="340"/><text class="lab" x="70" y="346">target</text></g><g class="m-fade" style="--d:1900"><line class="key-sug" x1="164" y1="340" x2="182" y2="340"/><text class="lab" x="190" y="346">suggested</text></g><g class="m-fade" style="--d:1900"><line class="key-mes" x1="316" y1="340" x2="334" y2="340"/><text class="lab" x="342" y="346">bench test</text></g>
 </svg></div>
   </div>
 </div></div>
@@ -83,7 +82,7 @@
           <g class="node" data-node="data">
             <rect x="40" y="48" width="400" height="196"/>
             <text class="t" x="56" y="73">Training data</text>
-            <text class="s" x="56" y="94">More features than data points: the core difficulty</text>
+            <text class="s" x="56" y="94">More inputs than trials</text>
             <text class="s" x="56" y="118">100 features</text>
             <rect x="56" y="126" width="250" height="100"/>
             <path class="grid" d="M81 126V226M106 126V226M131 126V226M156 126V226M181 126V226M206 126V226M231 126V226M256 126V226M281 126V226M56 151H306M56 176H306M56 201H306"/>
@@ -100,7 +99,7 @@
           </g>
           <g class="node" data-node="loocv"><rect x="472" y="392" width="160" height="76"/><text class="t" x="484" y="417">Leave-one-out CV</text><text class="s" x="484" y="438">Each point held out</text><text class="s" x="484" y="454">once and predicted</text></g>
           <g class="node" data-node="nsga"><rect x="40" y="488" width="400" height="60"/><text class="t" x="56" y="513">NSGA-II search</text><text class="s" x="56" y="534">Multi-objective search that balances the eight targets</text></g>
-          <g class="node" data-node="suggestion"><rect x="40" y="584" width="400" height="60"/><text class="t" x="56" y="609">Suggested starting formulation</text><text class="s" x="56" y="630">A starting point for technologists, not a replacement</text></g>
+          <g class="node" data-node="suggestion"><rect x="40" y="584" width="400" height="60"/><text class="t" x="56" y="609">Suggested starting formulation</text><text class="s" x="56" y="630">One formula chosen from five candidates</text></g>
           <g class="node" data-node="bench"><rect x="40" y="680" width="400" height="92"/><text class="t" x="56" y="705">One bench test</text><text class="s" x="56" y="726">Measured profile broadly similar to the prediction</text><text class="s" x="56" y="742">Differences consistent with the model’s expected error</text><text class="s" x="56" y="758">One test, so not general validation</text></g>
         </svg>
       </div>
@@ -108,60 +107,29 @@
     </figure>
 
     <div class="text">
-      <section data-nodes="data suggestion" aria-labelledby="problem">
-        <h2 id="problem">The problem</h2>
-        <p>New formulations start at the bench from a blank canvas. The aim of this project was to give technologists a starting point instead: predict eight target attributes from the ingredients and their dosage, then search for a formulation that comes close to the targets they want.</p>
-        <p>The hard part was the data. There were only 40 data points to train from, with 100 features. A model with more inputs than examples can easily overfit, so the <span class="term" data-node="data">shape of the data</span> drove most of the model training design.</p>
+      <section data-nodes="data agg tech" aria-labelledby="more-inputs-than-trials">
+        <h2 id="more-inputs-than-trials">More inputs than trials</h2>
+        <p>I had <span class="term" data-node="data">100 inputs</span> and only 40 past trials. A model could fit those trials closely and still do a poor job of predicting the next one.</p>
+        <p>I asked <span class="term" data-node="tech">domain experts</span> which ingredients played similar roles and <span class="term" data-node="agg">grouped them together</span>. That gave the model fewer inputs to learn from. It also meant the model could miss differences between ingredients in the same group.</p>
       </section>
 
-      <section data-nodes="" aria-labelledby="owned">
-        <h2 id="owned">What I owned</h2>
-        <p>I built the prototype on my own during my Research Technologist rotation. That covers feature aggregation, the Random Forest models, hyperparameter tuning, the leave-one-out validation and the NSGA-II search.</p>
+      <section data-nodes="rf loocv" aria-labelledby="how-i-tested-the-predictions">
+        <h2 id="how-i-tested-the-predictions">How I tested the predictions</h2>
+        <p>I trained <span class="term" data-node="rf">Random Forest</span> models to predict eight product attributes. I needed a way to test them without setting aside a large share of the data.</p>
+        <p>I <span class="term" data-node="loocv">left out one trial</span>, trained on the rest and predicted the result of the trial I’d held back. Repeating that for each trial gave me a rough idea of how far off a prediction might be.</p>
       </section>
 
-      <section data-nodes="" aria-labelledby="how">
-        <h2 id="how">How it works</h2>
-        <div class="step" data-nodes="data agg tech">
-          <h3>Shrink the inputs</h3>
-          <p>Rather than feed the model all of the original features, I grouped ingredients with similar functional roles into <span class="term" data-node="agg">fewer, broader features</span>. I worked out the groups by consulting <span class="term" data-node="tech">domain experts</span>, so each group means something to the people who would use the result.</p>
-        </div>
-        <div class="step" data-nodes="rf loocv">
-          <h3>Predict the targets</h3>
-          <p><span class="term" data-node="rf">Random Forest regression</span> predicts the eight target attributes from the grouped features. To estimate how wrong it is likely to be on a new data point, I used <span class="term" data-node="loocv">leave-one-out cross-validation</span>: each data point is held out in turn, the model is trained on the rest, and it predicts the one it never saw.</p>
-        </div>
-        <div class="step" data-nodes="rf nsga suggestion">
-          <h3>Search for a balanced formulation</h3>
-          <p>With eight targets, improving one attribute can worsen another. I decided to use <span class="term" data-node="nsga">NSGA-II</span>, an evolutionary multi-objective algorithm, to produce optimized formulations that balance the desired target attributes and contextual inputs. The output is a <span class="term" data-node="suggestion">suggested starting formulation</span> for technologists to take to the bench.</p>
-        </div>
-        <div class="step" data-nodes="suggestion bench rf">
-          <h3>Check one at the bench</h3>
-          <p>Using the models and algorithms produced, a prototype was chosen based on the least RMSE and MAE against the targets, together with a domain expert’s judgment on the formulation. This formulation was then made and tested. Its <span class="term" data-node="bench">measured profile</span> was broadly similar to the prediction, with differences consistent with the model’s expected error.</p>
-        </div>
-      </section>
-
-      <section data-nodes="" aria-labelledby="decisions">
-        <h2 id="decisions">Decisions</h2>
-        <div class="step" data-nodes="data agg tech">
-          <h3>Grouped features with domain experts</h3>
-          <p>100 features against 40 data points is a severe small-sample problem. Grouping ingredients by functional role cut the number of inputs, and doing it with domain experts put their knowledge into the model instead of leaving the grouping to an algorithm.</p>
-          <p class="run"><b>Trade-off.</b> The model reasons about groups, not single ingredients, so it cannot tell apart two ingredients that share a group. It also trades some bias for lower variance: a simpler model may miss real effects, but it is less likely to fit noise.</p>
-        </div>
-        <div class="step" data-nodes="rf loocv">
-          <h3>Leave-one-out instead of a held-out test set</h3>
-          <p>With 40 data points, setting aside a separate test set would leave very few to learn from and very few to test on. Leave-one-out uses every data point for testing once while training on all the others.</p>
-          <p class="run"><b>Trade-off.</b> With only 40 data points, the error estimate itself is noisy. It tells me roughly how far to trust a prediction, not that the model generalizes.</p>
-        </div>
-        <div class="step" data-nodes="nsga suggestion bench">
-          <h3>Framed the output as a starting point</h3>
-          <p>The output is a starting formulation for bench work, not an answer. Physical formulation work stays with the technologists; the prototype only proposes where to begin.</p>
-        </div>
+      <section data-nodes="rf nsga suggestion bench" aria-labelledby="choosing-what-to-make">
+        <h2 id="choosing-what-to-make">Choosing what to make</h2>
+        <p>Getting closer to one target could move us further away from another. I used a search algorithm called <span class="term" data-node="nsga">NSGA-II</span> to find <span class="term" data-node="suggestion">five formulas</span> that balanced those competing targets.</p>
+        <p>With a domain expert’s advice, I picked the formula whose predicted results came closest to our targets. We made and <span class="term" data-node="bench">tested just that one formula</span>. The results broadly matched the prediction, but we’d need more trials to know how often the model gets it right.</p>
       </section>
     </div>
   </main>
 
   <nav class="next" aria-label="Next case study">
     <span>Next</span>
-    <a href="../rag/">Agentic RAG assistant <svg width="20" height="20" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <a href="../rag/">Why I removed an AI agent from our research assistant <svg width="20" height="20" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
   </nav>
 
   <footer>
@@ -169,7 +137,7 @@
     <nav aria-label="Footer">
       <a href="https://www.linkedin.com/in/joellee3433b221a" rel="noopener">LinkedIn</a>
       <a href="mailto:cryptic912@gmail.com">Email</a>
-      <a href="../../">All systems</a>
+      <a href="../../#work">All systems</a>
       <button class="theme" type="button" id="theme"></button>
     </nav>
   </footer>
