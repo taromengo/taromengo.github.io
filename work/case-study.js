@@ -74,12 +74,3 @@ document.querySelectorAll('.motif.on-page').forEach((m) => {
     io.disconnect();
   }, { threshold: 0.4 }).observe(m);
 });
-
-// Theme follows the system until the visitor flips it. A page with its own fixed scheme leaves the button out.
-const themeBtn = document.getElementById('theme');
-if (themeBtn) {
-const isDark = () => (document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
-const labelTheme = () => (themeBtn.textContent = isDark() ? 'Light theme' : 'Dark theme');
-themeBtn.addEventListener('click', () => { document.documentElement.dataset.theme = isDark() ? 'light' : 'dark'; labelTheme(); });
-labelTheme();
-}

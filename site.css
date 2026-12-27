@@ -1,0 +1,52 @@
+:root {
+  --ground: #f3f5f7;
+  --plot: #fbfcfd;
+  --ink: #15181c;
+  --ink-2: #4a525c;
+  --ink-3: #5f6873;
+  --hair: #d5dbe1;
+  --vector: #1d4ed8;
+  --focus: #1d4ed8;
+  /* The band is drawn in the opposite theme's colours, so its accent is the other theme's blue. */
+  --band-accent: #7ea2ff;
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #101316; --plot: #15191d; --ink: #eef1f4; --ink-2: #b3bcc6; --ink-3: #8c96a1;
+    --hair: #2a3138; --vector: #7ea2ff; --focus: #7ea2ff; --band-accent: #1d4ed8; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #101316; --plot: #15191d; --ink: #eef1f4; --ink-2: #b3bcc6; --ink-3: #8c96a1;
+  --hair: #2a3138; --vector: #7ea2ff; --focus: #7ea2ff; --band-accent: #1d4ed8; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--ground); scrollbar-color: var(--hair) var(--ground); }
+body {
+  margin: 0; background: var(--ground); color: var(--ink);
+  font: 400 17px/1.55 "Schibsted Grotesk", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--vector); color: var(--plot); }
+a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-color: var(--vector); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+button { font: inherit; color: inherit; }
+
+.page { max-width: 1320px; margin: 0 auto; padding-inline: 40px; }
+.band {
+  --band-bg: var(--ink); --band-fg: var(--ground);
+  --band-muted: color-mix(in srgb, var(--band-fg) 72%, var(--band-bg));
+  --band-faint: color-mix(in srgb, var(--band-fg) 24%, var(--band-bg));
+  background: var(--band-bg); color: var(--band-fg);
+}
+.band ::selection { background: var(--band-fg); color: var(--band-bg); }
+.band :focus-visible { outline-color: var(--band-fg); }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 56px 0 64px; color: var(--ink-2); font-size: 15px; }
+footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
+footer .theme { background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.22em; text-decoration-color: var(--hair); color: var(--ink-3); }
