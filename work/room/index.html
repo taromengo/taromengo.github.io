@@ -13,7 +13,7 @@
   /* The table, drawn with the band's colors. */
   .hero { grid-template-columns: minmax(0, 1fr) minmax(300px, 0.86fr); }
   .tblwrap { width: 100%; max-width: 560px; margin: 0; justify-self: end; animation: m-fade 240ms ease-out both; }
-  .tbl { display: block; width: 100%; height: auto; }
+  .tbl { display: block; width: 100%; height: auto; scroll-margin-top: 12px; }
   .tbl text { fill: var(--band-muted); font-size: 16px; }
   .tbl .num { fill: var(--band-fg); font-weight: 700; font-size: 17px; }
   .tbl .top, .tbl .glass { fill: none; stroke: var(--band-muted); stroke-width: 1.5; }
@@ -23,12 +23,25 @@
   .tbl .site .bar { fill: var(--band-accent); fill-opacity: 1; }
   .tbl .ask text { fill: var(--band-fg); font-size: 14px; }
   .tbl .ask rect { fill: none; stroke: var(--band-fg); }
-  .tbl .click circle { fill: none; stroke: var(--band-accent); stroke-width: 2; }
-  .tbl .click .dot { fill: var(--band-accent); }
+  /* Exploring: a pointer opens the menu, then the contact page. */
+  .tbl .find { pointer-events: none; }
+  .tbl .find rect { fill: var(--band-muted); fill-opacity: 0.45; }
+  .tbl .find .paper { fill: var(--band-bg); fill-opacity: 1; }
+  .tbl .menu .paper { stroke: var(--band-muted); }
+  .tbl .find .send { fill: var(--band-accent); fill-opacity: 1; }
+  .tbl .find text { fill: var(--band-fg); font-size: 14px; font-weight: 700; }
+  .tbl .pointer { transform: translate(352px, 226px); }
+  .tbl.exploring .pointer { transition: transform 900ms ease-in-out; }
+  .tbl .pointer path { fill: var(--band-fg); stroke: var(--band-bg); stroke-width: 1.5; }
+  .tbl .pointer circle { fill: none; stroke: var(--band-accent); stroke-width: 2.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .tbl .pointer.press circle { animation: press 450ms ease-out; }
+  @keyframes press { from { opacity: 1; transform: scale(0.3); } to { opacity: 0; transform: scale(1.4); } }
+  .tbl.exploring [data-screen="3"] { cursor: pointer; touch-action: manipulation; }
+  .tbl.exploring [data-screen="3"] .glass { pointer-events: all; }
   .tbl .link path { fill: none; stroke: var(--band-accent); stroke-width: 2; }
   .tbl .link .h { fill: var(--band-accent); stroke: none; }
-  .tbl .site, .tbl .ask, .tbl .click, .tbl .link { display: none; }
-  .tbl .has-site .site, .tbl .has-ask .ask, .tbl .has-click .click, .tbl.mirror .link { display: block; }
+  .tbl .site, .tbl .ask, .tbl .link, .tbl .menu, .tbl .contact, .tbl .pointer { display: none; }
+  .tbl .has-site .site, .tbl .has-ask .ask, .tbl.mirror .link, .tbl.menu-open .menu, .tbl.on-contact .contact, .tbl.exploring .pointer { display: block; }
   .tbl .has-site .glass, .tbl .has-ask .glass { stroke: var(--band-accent); stroke-width: 2.5; }
 
   /* Sample requests and the answer to the chosen one. */
@@ -55,7 +68,7 @@
     .fig { order: 2; }
   }
   @media (max-width: 560px) { .reqs { grid-template-columns: 1fr; } }
-  @media (prefers-reduced-motion: reduce) { .tblwrap { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .tblwrap, .tbl .pointer.press circle { animation: none; } .tbl.exploring .pointer { transition: none; } .tbl .pointer.press circle { opacity: 1; } }
 </style>
 </head>
 <body>
@@ -69,12 +82,13 @@
       <p class="lede">We show clients our apps on an interactive table with six screens. I built the software that runs it and added an assistant that takes typed requests. It only uses a large language model (LLM) when a fixed rule isn’t enough.</p>
     </header>
     <figure class="tblwrap"><svg class="tbl" viewBox="19 0 442 320" role="img"><title>An interactive table seen from above, with three numbered screens and two people on each side.</title><rect class="top" x="20" y="48" width="440" height="224"></rect><g class="person" transform="translate(96 22)"><path class="body" d="M-19 20C-19 5 -10 1 0 1C10 1 19 5 19 20Z"></path><circle class="head" cy="-8" r="9.5"></circle></g><g class="person" transform="translate(384 22)"><path class="body" d="M-19 20C-19 5 -10 1 0 1C10 1 19 5 19 20Z"></path><circle class="head" cy="-8" r="9.5"></circle></g><g class="person" transform="translate(96 296)"><path class="body" d="M-19 20C-19 5 -10 1 0 1C10 1 19 5 19 20Z"></path><circle class="head" cy="-8" r="9.5"></circle></g><g class="person" transform="translate(384 296)"><path class="body" d="M-19 20C-19 5 -10 1 0 1C10 1 19 5 19 20Z"></path><circle class="head" cy="-8" r="9.5"></circle></g>
-        <g class="scr" data-screen="1"><rect class="glass" x="34" y="174" width="124" height="84"></rect><text class="num" x="44" y="196">1</text><g class="site"><rect class="bar" x="66" y="185" width="82" height="11"></rect><rect x="44" y="208" width="46" height="38"></rect><rect x="98" y="208" width="50" height="7"></rect><rect x="98" y="222" width="50" height="7"></rect><rect x="98" y="236" width="32" height="7"></rect></g><g class="ask"><text x="44" y="217">Did you mean…?</text><rect x="44" y="227" width="46" height="22"></rect><text x="55" y="243">Yes</text><rect x="98" y="227" width="46" height="22"></rect><text x="112" y="243">No</text></g><g class="click"><circle cx="122" cy="226" r="13"></circle><circle class="dot" cx="122" cy="226" r="4"></circle></g></g>
-        <g class="scr" data-screen="2"><rect class="glass" x="178" y="174" width="124" height="84"></rect><text class="num" x="188" y="196">2</text><g class="site"><rect class="bar" x="210" y="185" width="82" height="11"></rect><rect x="188" y="208" width="46" height="38"></rect><rect x="242" y="208" width="50" height="7"></rect><rect x="242" y="222" width="50" height="7"></rect><rect x="242" y="236" width="32" height="7"></rect></g><g class="ask"><text x="188" y="217">Did you mean…?</text><rect x="188" y="227" width="46" height="22"></rect><text x="199" y="243">Yes</text><rect x="242" y="227" width="46" height="22"></rect><text x="256" y="243">No</text></g><g class="click"><circle cx="266" cy="226" r="13"></circle><circle class="dot" cx="266" cy="226" r="4"></circle></g></g>
-        <g class="scr" data-screen="3"><rect class="glass" x="322" y="174" width="124" height="84"></rect><text class="num" x="332" y="196">3</text><g class="site"><rect class="bar" x="354" y="185" width="82" height="11"></rect><rect x="332" y="208" width="46" height="38"></rect><rect x="386" y="208" width="50" height="7"></rect><rect x="386" y="222" width="50" height="7"></rect><rect x="386" y="236" width="32" height="7"></rect></g><g class="ask"><text x="332" y="217">Did you mean…?</text><rect x="332" y="227" width="46" height="22"></rect><text x="343" y="243">Yes</text><rect x="386" y="227" width="46" height="22"></rect><text x="400" y="243">No</text></g><g class="click"><circle cx="410" cy="226" r="13"></circle><circle class="dot" cx="410" cy="226" r="4"></circle></g></g>
-        <g class="scr" data-screen="4"><rect class="glass" x="34" y="62" width="124" height="84"></rect><text class="num" x="44" y="84">4</text><g class="site" transform="rotate(180 96 104)"><rect class="bar" x="66" y="73" width="82" height="11"></rect><rect x="44" y="96" width="46" height="38"></rect><rect x="98" y="96" width="50" height="7"></rect><rect x="98" y="110" width="50" height="7"></rect><rect x="98" y="124" width="32" height="7"></rect></g><g class="ask" transform="rotate(180 96 104)"><text x="44" y="105">Did you mean…?</text><rect x="44" y="115" width="46" height="22"></rect><text x="55" y="131">Yes</text><rect x="98" y="115" width="46" height="22"></rect><text x="112" y="131">No</text></g><g class="click" transform="rotate(180 96 104)"><circle cx="122" cy="114" r="13"></circle><circle class="dot" cx="122" cy="114" r="4"></circle></g></g>
-        <g class="scr" data-screen="5"><rect class="glass" x="178" y="62" width="124" height="84"></rect><text class="num" x="188" y="84">5</text><g class="site" transform="rotate(180 240 104)"><rect class="bar" x="210" y="73" width="82" height="11"></rect><rect x="188" y="96" width="46" height="38"></rect><rect x="242" y="96" width="50" height="7"></rect><rect x="242" y="110" width="50" height="7"></rect><rect x="242" y="124" width="32" height="7"></rect></g><g class="ask" transform="rotate(180 240 104)"><text x="188" y="105">Did you mean…?</text><rect x="188" y="115" width="46" height="22"></rect><text x="199" y="131">Yes</text><rect x="242" y="115" width="46" height="22"></rect><text x="256" y="131">No</text></g><g class="click" transform="rotate(180 240 104)"><circle cx="266" cy="114" r="13"></circle><circle class="dot" cx="266" cy="114" r="4"></circle></g></g>
-        <g class="scr" data-screen="6"><rect class="glass" x="322" y="62" width="124" height="84"></rect><text class="num" x="332" y="84">6</text><g class="site" transform="rotate(180 384 104)"><rect class="bar" x="354" y="73" width="82" height="11"></rect><rect x="332" y="96" width="46" height="38"></rect><rect x="386" y="96" width="50" height="7"></rect><rect x="386" y="110" width="50" height="7"></rect><rect x="386" y="124" width="32" height="7"></rect></g><g class="ask" transform="rotate(180 384 104)"><text x="332" y="105">Did you mean…?</text><rect x="332" y="115" width="46" height="22"></rect><text x="343" y="131">Yes</text><rect x="386" y="115" width="46" height="22"></rect><text x="400" y="131">No</text></g><g class="click" transform="rotate(180 384 104)"><circle cx="410" cy="114" r="13"></circle><circle class="dot" cx="410" cy="114" r="4"></circle></g></g><g class="link"><path d="M384 152V168"></path><path class="h" d="M379 153L384 146L389 153Z"></path><path class="h" d="M379 167L384 174L389 167Z"></path></g></svg>
+        <g class="scr" data-screen="1"><rect class="glass" x="34" y="174" width="124" height="84"></rect><text class="num" x="44" y="196">1</text><g class="site"><rect class="bar" x="66" y="185" width="82" height="11"></rect><rect x="44" y="208" width="46" height="38"></rect><rect x="98" y="208" width="50" height="7"></rect><rect x="98" y="222" width="50" height="7"></rect><rect x="98" y="236" width="32" height="7"></rect></g><g class="ask"><text x="44" y="217">Did you mean…?</text><rect x="44" y="227" width="46" height="22"></rect><text x="55" y="243">Yes</text><rect x="98" y="227" width="46" height="22"></rect><text x="112" y="243">No</text></g></g>
+        <g class="scr" data-screen="2"><rect class="glass" x="178" y="174" width="124" height="84"></rect><text class="num" x="188" y="196">2</text><g class="site"><rect class="bar" x="210" y="185" width="82" height="11"></rect><rect x="188" y="208" width="46" height="38"></rect><rect x="242" y="208" width="50" height="7"></rect><rect x="242" y="222" width="50" height="7"></rect><rect x="242" y="236" width="32" height="7"></rect></g><g class="ask"><text x="188" y="217">Did you mean…?</text><rect x="188" y="227" width="46" height="22"></rect><text x="199" y="243">Yes</text><rect x="242" y="227" width="46" height="22"></rect><text x="256" y="243">No</text></g></g>
+        <g class="scr" data-screen="3"><rect class="glass" x="322" y="174" width="124" height="84"></rect><text class="num" x="332" y="196">3</text><g class="site"><rect class="bar" x="354" y="185" width="82" height="11"></rect><rect x="332" y="208" width="46" height="38"></rect><rect x="386" y="208" width="50" height="7"></rect><rect x="386" y="222" width="50" height="7"></rect><rect x="386" y="236" width="32" height="7"></rect></g><g class="ask"><text x="332" y="217">Did you mean…?</text><rect x="332" y="227" width="46" height="22"></rect><text x="343" y="243">Yes</text><rect x="386" y="227" width="46" height="22"></rect><text x="400" y="243">No</text></g></g>
+        <g class="find"><g class="menu"><rect class="paper" x="366" y="199" width="70" height="52"></rect><rect x="374" y="207" width="44" height="6"></rect><rect x="374" y="219" width="34" height="6"></rect><text x="374" y="244">Contact</text></g><g class="contact"><rect class="paper" x="326" y="199" width="116" height="55"></rect><text x="332" y="213">Contact</text><rect x="332" y="219" width="104" height="7"></rect><rect x="332" y="230" width="104" height="7"></rect><rect class="send" x="332" y="242" width="34" height="8"></rect></g><g class="pointer"><circle r="11"></circle><path d="M0 0V15L4 11.5L6.5 17L9.5 15.7L7 10.3H12Z"></path></g></g>
+        <g class="scr" data-screen="4"><rect class="glass" x="34" y="62" width="124" height="84"></rect><text class="num" x="44" y="84">4</text><g class="site" transform="rotate(180 96 104)"><rect class="bar" x="66" y="73" width="82" height="11"></rect><rect x="44" y="96" width="46" height="38"></rect><rect x="98" y="96" width="50" height="7"></rect><rect x="98" y="110" width="50" height="7"></rect><rect x="98" y="124" width="32" height="7"></rect></g><g class="ask" transform="rotate(180 96 104)"><text x="44" y="105">Did you mean…?</text><rect x="44" y="115" width="46" height="22"></rect><text x="55" y="131">Yes</text><rect x="98" y="115" width="46" height="22"></rect><text x="112" y="131">No</text></g></g>
+        <g class="scr" data-screen="5"><rect class="glass" x="178" y="62" width="124" height="84"></rect><text class="num" x="188" y="84">5</text><g class="site" transform="rotate(180 240 104)"><rect class="bar" x="210" y="73" width="82" height="11"></rect><rect x="188" y="96" width="46" height="38"></rect><rect x="242" y="96" width="50" height="7"></rect><rect x="242" y="110" width="50" height="7"></rect><rect x="242" y="124" width="32" height="7"></rect></g><g class="ask" transform="rotate(180 240 104)"><text x="188" y="105">Did you mean…?</text><rect x="188" y="115" width="46" height="22"></rect><text x="199" y="131">Yes</text><rect x="242" y="115" width="46" height="22"></rect><text x="256" y="131">No</text></g></g>
+        <g class="scr" data-screen="6"><rect class="glass" x="322" y="62" width="124" height="84"></rect><text class="num" x="332" y="84">6</text><g class="site" transform="rotate(180 384 104)"><rect class="bar" x="354" y="73" width="82" height="11"></rect><rect x="332" y="96" width="46" height="38"></rect><rect x="386" y="96" width="50" height="7"></rect><rect x="386" y="110" width="50" height="7"></rect><rect x="386" y="124" width="32" height="7"></rect></g><g class="ask" transform="rotate(180 384 104)"><text x="332" y="105">Did you mean…?</text><rect x="332" y="115" width="46" height="22"></rect><text x="343" y="131">Yes</text><rect x="386" y="115" width="46" height="22"></rect><text x="400" y="131">No</text></g></g><g class="link"><path d="M384 152V168"></path><path class="h" d="M379 153L384 146L389 153Z"></path><path class="h" d="M379 167L384 174L389 167Z"></path></g></svg>
       <div class="reqs" role="group" aria-label="Choose a typed request">
         <button type="button" data-req="0" aria-pressed="false">Open the site on screen 3</button>
         <button type="button" data-req="1" aria-pressed="false">Mirror screen 3 on screen 6</button>
@@ -115,20 +129,20 @@
 
     <div class="text">
       <section data-nodes="" aria-labelledby="about">
-        <h2 id="about">What the table does</h2>
+        <h2 id="about">What the app does</h2>
         <p>Three screens face each side of the table. We can open a site on any of them, or mirror it to the other side. That way, everyone can look at the same thing while they discuss it and share what they know.</p>
         <p>We wanted to change the software more easily, so I built an Electron app to replace it. When I added the assistant, I had to decide which requests needed a language model.</p>
       </section>
 
       <section data-nodes="request rules runs small confirm" aria-labelledby="opening">
-        <h2 id="opening">Opening a site doesn’t need one</h2>
+        <h2 id="opening">Opening a site doesn’t need an LLM</h2>
         <p>When someone types “open this site on screen 3”, there’s only one thing to do. The app matches the wording against <span class="term" data-node="rules">fixed rules</span> and opens the site.</p>
         <p>If the rules don’t match, a <span class="term" data-node="small">small language model</span> compares the request with a list of things the app can already do. When it finds a likely match, the app asks <span class="term" data-node="confirm">“Did you mean…?”</span> and waits for a yes or no.</p>
       </section>
 
       <section data-nodes="larger ask" aria-labelledby="exploring">
         <h2 id="exploring">Exploring a site does</h2>
-        <p>I can’t write a rule for every question someone might ask about a page. Those requests go to a <span class="term" data-node="larger">larger model</span>, which can describe the page or look around the site. It <span class="term" data-node="ask">asks before it starts exploring</span> and shows its clicks on screen. Anyone can stop it by tapping that screen.</p>
+        <p>When someone types “find the contact page”, there’s no single set of steps. Every site puts it somewhere different. Those requests go to a <span class="term" data-node="larger">larger model</span>, which can describe the page or look around the site. It <span class="term" data-node="ask">asks before it starts exploring</span> and shows its clicks on screen. As a safeguard, anyone can stop it by tapping that screen.</p>
       </section>
 
       <section data-nodes="small larger" aria-labelledby="models">
@@ -166,28 +180,50 @@ const SAY = {
   idle: 'An interactive table seen from above, with three numbered screens and two people on each side.',
   mirror: 'The same site is on screen 3 and on screen 6, turned to face the people on the other side of the table.',
   open: 'A site is open on screen 3.', ask: 'Screen 3 asks “Did you mean…?” with Yes and No buttons.',
-  explore: 'A site is open on screen 3, with the assistant’s click shown.'
+  explore: 'A pointer moves around the site on screen 3, showing where the assistant clicks.',
+  found: 'The contact page is open on screen 3.'
 };
-const PUT = { idle: {}, mirror: { 3: 'site', 6: 'site' }, open: { 3: 'site' }, ask: { 3: 'ask' }, explore: { 3: 'site click' } };
+const PUT = { idle: {}, mirror: { 3: 'site', 6: 'site' }, open: { 3: 'site' }, ask: { 3: 'ask' }, explore: { 3: 'site' }, found: { 3: 'site' } };
 // [request, state of the table, answer, ...replies], where a reply is [label, state, answer, ...replies].
 const REQ = [
   ['Open the site on screen 3', 'open', 'A fixed rule matched, so the site opened. No model was involved.'],
   ['Mirror screen 3 on screen 6', 'mirror', 'A fixed rule matched, so people on the other side now see the same site, facing them. No model was involved.'],
   ['Put the site up on the third one', 'ask', 'No rule matched. The small model found a likely action. Did you mean “open the site on screen 3”?', ['Yes', 'open', 'You said yes, so the site opened.'], ['No', 'idle', 'You said no, so nothing opened.']],
   ['What’s on screen 3?', 'open', 'This goes to the larger model. It reads the page and describes it: “A page with a picture and three lines of text.”'],
-  ['Find the contact page on screen 3', 'open', 'This goes to the larger model. Can it explore the site?', ['Yes', 'explore', 'The larger model shows where it clicks.', ['Tap to stop', 'open', 'You stopped it. The site is still open.']], ['No', 'open', 'You said no, so it didn’t explore.']],
+  ['Find the contact page on screen 3', 'open', 'This goes to the larger model. Can it click around the site to find the page?', ['Yes', 'explore', 'It’s looking for the contact page. Tap screen 3 to stop it.', ['Stop', 'stopped', 'You stopped it, so the page stays as it is.']], ['No', 'open', 'You said no, so it didn’t click anything.']],
+];
+// [wait in ms, what the pointer does next]
+const WALK = [
+  [700, () => point(424, 191)],
+  [1300, () => { press(); table.classList.add('menu-open'); }],
+  [900, () => point(414, 241)],
+  [1300, () => { press(); table.classList.remove('menu-open'); table.classList.add('on-contact'); }],
+  [900, () => { const focused = answer.contains(document.activeElement); show('found', 'It found the contact page.'); if (focused) chosen().focus({ preventScroll: true }); }],
 ];
 const table = document.querySelector('.tbl');
+const pointer = table.querySelector('.pointer');
 const answer = document.querySelector('.out');
 const requests = document.querySelectorAll('.reqs button');
 
+let timer;
+
+const chosen = () => document.querySelector('.reqs [aria-pressed="true"]');
+function point(x, y) { pointer.classList.remove('press'); pointer.style.transform = `translate(${x}px, ${y}px)`; }
+function press() { pointer.classList.add('press'); }
+function walk([step, ...rest]) {
+  if (step) timer = setTimeout(() => { step[1](); walk(rest); }, step[0]);
+}
+
 function show(state, words, ...replies) {
-  table.classList.toggle('mirror', state === 'mirror');
-  table.querySelector('title').textContent = SAY[state];
-  table.querySelectorAll('.scr').forEach((screen) => {
-    const marks = (PUT[state][screen.dataset.screen] || '').split(' ').filter(Boolean);
-    screen.setAttribute('class', ['scr', ...marks.map((mark) => `has-${mark}`)].join(' '));
-  });
+  clearTimeout(timer);
+  if (state !== 'explore') pointer.style.transform = ''; // back to its starting place while hidden
+  table.classList.toggle('exploring', state === 'explore');
+  if (state === 'stopped') {
+    // Leave the page wherever the pointer had got to.
+    table.querySelector('title').textContent = 'The site on screen 3 stays where the assistant stopped.';
+  } else {
+    draw(state);
+  }
   answer.innerHTML = `<p>${words}</p>${replies.length ? '<div class="acts"></div>' : ''}`;
   replies.forEach(([label, ...next]) => {
     const button = document.createElement('button');
@@ -196,11 +232,31 @@ function show(state, words, ...replies) {
     button.addEventListener('click', () => {
       show(...next);
       // The pressed button is gone, so keep a keyboard user at the next choice or the chosen request.
-      (answer.querySelector('button') || document.querySelector('.reqs [aria-pressed="true"]')).focus();
+      (answer.querySelector('button') || chosen()).focus({ preventScroll: true });
     });
     answer.querySelector('.acts').append(button);
   });
+  if (state === 'explore') {
+    // On a phone the table can be above the view, so bring it back before the pointer moves.
+    table.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    walk(WALK);
+  }
 }
+
+function draw(state) {
+  table.classList.toggle('mirror', state === 'mirror');
+  table.classList.remove('menu-open');
+  table.classList.toggle('on-contact', state === 'found');
+  table.querySelector('title').textContent = SAY[state];
+  table.querySelectorAll('.scr').forEach((screen) => {
+    const marks = (PUT[state][screen.dataset.screen] || '').split(' ').filter(Boolean);
+    screen.setAttribute('class', ['scr', ...marks.map((mark) => `has-${mark}`)].join(' '));
+  });
+}
+
+table.querySelector('[data-screen="3"]').addEventListener('click', () => {
+  if (table.classList.contains('exploring')) answer.querySelector('button').click();
+});
 
 requests.forEach((request) => request.addEventListener('click', () => {
   requests.forEach((other) => other.setAttribute('aria-pressed', String(other === request)));
