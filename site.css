@@ -25,7 +25,7 @@
 }
 
 * { box-sizing: border-box; }
-html { background: var(--ground); scrollbar-color: var(--hair) var(--ground); }
+html { background: var(--ground); scroll-padding-block: 12px; scrollbar-color: var(--ink-3) var(--ground); }
 body {
   margin: 0; background: var(--ground); color: var(--ink);
   font: 400 17px/1.55 "Schibsted Grotesk", system-ui, sans-serif;
@@ -36,6 +36,12 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 a:hover { text-decoration-color: var(--vector); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 button { font: inherit; color: inherit; }
+button, a { touch-action: manipulation; }
+.mast a, .top a, footer :is(a, button) {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; min-width: 44px;
+}
+.duration { white-space: nowrap; }
 
 .page { max-width: 1320px; margin: 0 auto; padding-inline: 40px; }
 .band {
@@ -47,6 +53,18 @@ button { font: inherit; color: inherit; }
 .band ::selection { background: var(--band-fg); color: var(--band-bg); }
 .band :focus-visible { outline-color: var(--band-fg); }
 
-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 56px 0 64px; color: var(--ink-2); font-size: 15px; }
-footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 0 40px; color: var(--ink-2); font-size: 15px; }
+footer nav { display: flex; gap: 0 22px; flex-wrap: wrap; }
 footer .theme { background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.22em; text-decoration-color: var(--hair); color: var(--ink-3); }
+
+@media (max-width: 900px) {
+  .page { padding-inline: 20px; }
+}
+@media (max-width: 659px) {
+  .page { padding-inline: 16px; }
+  footer { gap: 4px 16px; padding-bottom: 24px; }
+  footer nav { column-gap: 16px; }
+}
+@media (max-width: 359px) {
+  footer nav { column-gap: 10px; font-size: 14px; }
+}

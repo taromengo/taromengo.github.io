@@ -13,32 +13,37 @@
 <meta property="og:image:alt" content="Joel Lee, Data Analyst, Applied AI &amp; ML, Singapore. I ask people what slows them down. Then I build tools that make their work easier.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="site.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <style>
 h1, h2, p { margin: 0; }
-.mast { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 32px; padding: 26px 0 0; font-size: 15px; }
+.mast { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 32px; padding: 18px 0 0; font-size: 15px; }
 .mast b { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; margin-right: 12px; }
 .mast span { color: var(--band-muted); }
 .mast nav { display: flex; gap: 24px; }
 .mast a { color: var(--band-fg); text-decoration-color: color-mix(in srgb, var(--band-fg) 35%, transparent); }
 .mast a:hover { text-decoration-color: var(--band-fg); }
-.hero { display: grid; grid-template-columns: 1.07fr 1fr; gap: clamp(32px, 5vw, 66px); align-items: center; padding: clamp(32px, 4vw, 56px) 0; }
+.hero { display: grid; grid-template-columns: 1.07fr 1fr; gap: clamp(32px, 5vw, 66px); align-items: center; padding: clamp(28px, 3vw, 44px) 0; }
 .hero h1 { font-size: clamp(36px, 5.1vw, 66px); font-weight: 800; line-height: 0.99; letter-spacing: -0.035em; text-wrap: balance; }
 
-.featured a { display: grid; grid-template-columns: clamp(34px, 4vw, 52px) 1fr; align-items: center; gap: 15px; padding: 21px 0; text-decoration: none; }
+.featured a { display: grid; grid-template-columns: clamp(34px, 4vw, 52px) 1fr; align-items: center; gap: 15px; padding: 19px 0; text-decoration: none; }
 .featured a + a { border-top: 1px solid var(--band-faint); }
 .featured strong { display: block; font-size: clamp(18px, 1.97vw, 22px); font-weight: 700; letter-spacing: -0.016em; line-height: 1.18; text-wrap: pretty; }
 .featured small { display: block; margin-top: 6px; font-size: 16px; line-height: 1.42; color: var(--band-muted); text-wrap: pretty; }
 .featured .credit { font-size: 13px; font-weight: 500; color: var(--band-fg); }
 .featured a:is(:hover, :focus-visible) strong { text-decoration: underline 1.5px var(--band-accent); }
 
+.featured a:first-child strong { font-size: clamp(23px, 2.25vw, 30px); line-height: 1.12; letter-spacing: -.022em; text-wrap: balance; }
+.read { display: inline-block; margin-top: 10px; color: var(--band-accent); font-size: 15px; font-weight: 700; text-decoration: underline 1px; text-underline-offset: .24em; }
+.featured a:is(:hover,:focus-visible) .read { color: var(--band-fg); }
 /* The arrow ends at the selected point. Without a pointer or keyboard focus, highlight the first project. */
 .point { width: 7px; height: 7px; border-radius: 50%; justify-self: end; position: relative; background: currentColor; outline-offset: 4px; }
 .point::before { content: ""; position: absolute; right: 18px; top: 3px; width: clamp(16px, 2.5vw, 34px); border-top: 1px solid; }
 .point::after { content: ""; position: absolute; right: 18px; top: 0; width: 6px; height: 6px; border-top: 1px solid; border-right: 1px solid; transform: rotate(45deg); }
 .featured:not(:has(a:hover, a:focus-visible)) a:first-child .point,
-.featured a:is(:hover, :focus-visible) .point { color: var(--band-accent); outline: 1px solid; }
+.featured:not(:has(a:focus-visible)) a:hover .point,
+.featured a:focus-visible .point { color: var(--band-accent); outline: 1px solid; }
 
 .more { padding-top: 32px; }
 .more h2 { font-size: 19px; line-height: 1.3; margin-bottom: 10px; }
@@ -47,26 +52,44 @@ h1, h2, p { margin: 0; }
 .more a::after { content: ""; flex: none; width: 7px; height: 7px; margin-right: 4px; border-top: 1.5px solid; border-right: 1.5px solid; transform: rotate(45deg); }
 .more a:is(:hover, :focus-visible) { text-decoration: underline 1px var(--vector); }
 
-.reach { padding-top: 48px; }
+.reach { padding-top: 56px; }
 
+@media (min-width: 521px) {
+  footer { padding-top: 48px; }
+}
+@media (min-width: 901px) and (max-height: 820px) {
+  .hero { padding-block: 24px; }
+  .featured a { padding-block: 16px; }
+  .more { padding-top: 22px; }
+  .more a { min-height: 46px; padding-block: 9px; }
+}
+@media (min-width: 901px) and (max-height: 740px) {
+  .mast { padding-top: 12px; }
+  .hero { padding-block: 12px 16px; }
+  .featured a { padding-block: 14px; }
+  .more { padding-top: 16px; }
+  .more h2 { margin-bottom: 8px; }
+  .more a { min-height: 44px; padding-block: 8px; }
+}
 @media (max-width: 900px) {
-  .page { padding-inline: 20px; }
-  .hero { grid-template-columns: 1fr; gap: 20px; padding: 36px 0 18px; }
+  .page { max-width: 744px; }
+  .hero { grid-template-columns: 1fr; gap: 18px; padding: 24px 0 18px; }
   .hero h1 { max-width: 18ch; font-size: clamp(36px, 7vw, 54px); }
-  .featured a { padding: 18px 0; }
+  .featured a { padding: 16px 0; }
   .more nav { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
-  .page { padding-inline: 16px; }
-  .mast { padding-top: 18px; }
+  .mast { padding-top: 16px; }
   .mast span { display: block; font-size: 14px; }
+  .hero { padding-top: 20px; }
+  .featured a:first-child strong { font-size: clamp(21px, 5.85vw, 23px); }
   .featured small { font-size: 15px; }
+  .read { margin-top: 8px; }
   .reach { padding-top: 28px; }
-  footer { padding: 36px 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero h1 { animation: rise 360ms var(--ease-out); }
-  .point::before { transform-origin: left; animation: draw 350ms var(--ease-out); }
+  .hero h1 { animation: rise 280ms var(--ease-out); }
+  .point::before { transform-origin: left; animation: draw 280ms var(--ease-out); }
   @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
   @keyframes draw { from { transform: scaleX(0); } }
 }
@@ -79,16 +102,17 @@ h1, h2, p { margin: 0; }
     <nav aria-label="Site"><a href="#work">Work</a><a href="https://www.linkedin.com/in/joellee3433b221a" rel="noopener">LinkedIn</a><a href="mailto:cryptic912@gmail.com">Email</a></nav></header>
   <div class="hero">
     <h1>I ask people what slows them down. Then I build tools that make their work easier.</h1>
-    <nav class="featured" id="work" aria-label="Featured work">
+    <nav class="featured" id="work" tabindex="-1" aria-label="Featured work">
       <a href="work/rag/">
         <span class="point" aria-hidden="true"></span>
         <span><strong>Why I removed an AI agent from our research assistant</strong>
-          <small>It made researchers wait longer. My tests showed it didn’t help the assistant find better sources.</small></span>
+          <small>It made researchers wait longer. My tests showed it didn’t help the assistant find better sources.</small>
+          <span class="read">Read the case study</span></span>
       </a>
       <a href="work/records/">
         <span class="point" aria-hidden="true"></span>
         <span><strong>From 50 spreadsheets to one search</strong>
-          <small>Regional teams in APAC now compare records in 5–15 minutes, down from an estimated hour.</small></span>
+          <small>Regional teams in APAC now compare records in <span class="duration">5–15 minutes</span>, down from an estimated hour.</small></span>
       </a>
       <a href="work/mengo/">
         <span class="point" aria-hidden="true"></span>
@@ -124,7 +148,5 @@ h1, h2, p { margin: 0; }
     </nav>
   </footer>
 </div>
-
-<script src="theme.js"></script>
 </body>
 </html>

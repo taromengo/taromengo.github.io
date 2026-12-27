@@ -13,6 +13,7 @@
 <meta property="og:image:alt" content="Joel Lee, Data Analyst, Applied AI &amp; ML, Singapore. I ask people what slows them down. Then I build tools that make their work easier.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="../../site.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../site.css">
 <link rel="stylesheet" href="../case-study.css">
@@ -40,14 +41,15 @@
 <body>
 <div class="band"><div class="page">
   <nav class="top" aria-label="Site">
-    <a class="back" href="../../#work"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H2M6 3L2 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>All systems</a>
+    <a class="author" href="../../">Joel Lee</a>
+    <a class="back" href="../../#work"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H2M6 3L2 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>All work</a>
   </nav>
   <div class="hero">
     <header class="intro">
       <h1>Why I removed an AI agent from our research assistant</h1>
       <p class="lede">I thought a second opinion would help our research assistant pick better sources. But the extra AI agent made researchers wait longer, and when I tested the search without it, the scores barely changed.</p>
     </header>
-    <div class="motif motif-rag-b" aria-hidden="true"><svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
+    <div class="motif motif-rag-b" role="img" aria-label="On 72 synthetic, LLM-labeled questions, precision@8, recall@8 and nDCG@8 barely changed when I removed the evaluator. Changing the ranking model raised all three from 0.6 to 0.7."><svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
       <text class="name m-fade" x="24" y="90" style="--d:60">With evaluator</text>
       <line class="track m-draw" x1="24" y1="100" x2="454" y2="100" style="--d:100"/>
       <circle class="dot" cx="282" cy="100" r="5" style="--dx:-258px; --d:400"/>
@@ -74,7 +76,17 @@
 
 <div class="page">
   <main class="cs">
-    <figure class="fig">
+    <div class="text">
+      <section data-nodes="question clarifier retrievers" aria-labelledby="finding-the-right-source">
+        <h2 id="finding-the-right-source">Finding the right source</h2>
+        <p>My colleagues looked up sensory research methods in internal documents, old slide decks and 800+ pages of technical literature. I built an assistant that shows the <span class="term" data-node="answer">sources behind each answer</span> so they can check the method for themselves.</p>
+        <p>When I searched everything together, I kept getting passages on the right topic from the wrong kind of document. A textbook can explain a method. It can’t tell a new colleague how our team uses it.</p>
+        <p>I split the material into <span class="term" data-node="retrievers">three collections</span>. I didn’t want anyone to have to guess which one to search, so I used LangGraph to let the assistant choose. If the question is too broad, it <span class="term" data-node="clarifier">asks for more detail</span> first.</p>
+      </section>
+    </div>
+
+    <figure class="fig diagram">
+      <figcaption id="pan-hint"><span class="removed-step">I removed the evaluator agent after testing it.</span>Scroll sideways to see the whole figure.</figcaption>
       <div class="frame">
         <svg viewBox="0 0 652 700" role="img" aria-labelledby="arch-title">
           <title id="arch-title">Architecture: a question goes to a clarifier, which routes it to one of three retrievers. Each runs hybrid search and cross-encoder reranking, with models served from a local GPU. A generator answers with sources and can search again. Langfuse records each run. An earlier evaluator agent was removed.</title>
@@ -111,17 +123,9 @@
           <g class="node" data-node="langfuse"><rect x="472" y="590" width="160" height="96"/><text class="t" x="484" y="615">Langfuse</text><text class="s" x="484" y="636">Traces every run</text><text class="s" x="484" y="652">LLM judge</text><text class="s" x="484" y="668">Thumbs feedback</text></g>
         </svg>
       </div>
-      <figcaption></figcaption>
     </figure>
 
     <div class="text">
-      <section data-nodes="question clarifier retrievers" aria-labelledby="finding-the-right-source">
-        <h2 id="finding-the-right-source">Finding the right source</h2>
-        <p>My colleagues looked up sensory research methods in internal documents, old slide decks and 800+ pages of technical literature. I built an assistant that shows the <span class="term" data-node="answer">sources behind each answer</span> so they can check the method for themselves.</p>
-        <p>When I searched everything together, I kept getting passages on the right topic from the wrong kind of document. A textbook can explain a method. It can’t tell a new colleague how our team uses it.</p>
-        <p>I split the material into <span class="term" data-node="retrievers">three collections</span>. I didn’t want anyone to have to guess which one to search, so I used LangGraph to let the assistant choose. If the question is too broad, it <span class="term" data-node="clarifier">asks for more detail</span> first.</p>
-      </section>
-
       <section data-nodes="retrievers hybrid rerank gpu evaluator" aria-labelledby="what-improved-the-search">
         <h2 id="what-improved-the-search">What improved the search?</h2>
         <p>Within each collection, the assistant looks for matches in both <span class="term" data-node="hybrid">wording and meaning</span>. A model ranks the passages it finds. I’d <span class="term" data-node="evaluator">added an agent</span> to read through them again before the assistant wrote an answer.</p>
@@ -149,12 +153,11 @@
     <nav aria-label="Footer">
       <a href="https://www.linkedin.com/in/joellee3433b221a" rel="noopener">LinkedIn</a>
       <a href="mailto:cryptic912@gmail.com">Email</a>
-      <a href="../../#work">All systems</a>
+      <a href="../../#work">All work</a>
       <button class="theme" type="button" id="theme"></button>
     </nav>
   </footer>
 </div>
-<script src="../../theme.js"></script>
 <script src="../case-study.js"></script>
 </body>
 </html>

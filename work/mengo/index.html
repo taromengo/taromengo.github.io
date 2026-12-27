@@ -13,21 +13,22 @@
 <meta property="og:image:alt" content="Joel Lee, Data Analyst, Applied AI &amp; ML, Singapore. I ask people what slows them down. Then I build tools that make their work easier.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="../../site.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../site.css">
 <link rel="stylesheet" href="../case-study.css">
 <style>
   /* Mango yellow only fills shapes, since it is 1.6:1 on cream. */
   :root, :root[data-theme="light"], :root[data-theme="dark"], :root:not([data-theme="light"]) {
-    --ground: #fff4d6; --plot: #fffbef; --ink: #4a3520; --ink-2: #645039; --ink-3: #7f6d50;
-    --hair: #e6d3a3; --vector: #a45e1f; --focus: #a45e1f; --leaf: #495b28;
+    --ground: #fff4d6; --plot: #fffbef; --ink: #4a3520; --ink-2: #645039; --ink-3: #776343;
+    --hair: #e6d3a3; --vector: #945017; --focus: #945017; --leaf: #495b28;
     color-scheme: light;
   }
   /* The band keeps the logo's ground; its accent is mango yellow, with the logo's leaf for the motif's checks. */
   .band[data-brand="mengo"] { --band-bg: #2d2015; --band-fg: #fdeccb; --band-muted: #dcc4a0; --band-faint: #5e4932; --band-accent: #f8b807; --band-leaf: #7a8a3c; }
   .intro h1 { font-size: clamp(48px, 6vw, 96px); }
 
-  .farm { background: var(--plot); border: 1px solid var(--hair); min-width: 0; }
+  .farm { scroll-margin-block: 10px; background: var(--plot); border: 1px solid var(--hair); min-width: 0; }
   .farm figcaption { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; padding: 14px 18px; margin: 0; color: var(--ink); font-size: 17px; }
   .farm figcaption span { font-size: 14px; color: var(--ink-2); }
   .mc-defs { position: absolute; overflow: hidden; }
@@ -39,20 +40,32 @@
   .mc-farm button {
     display: grid; justify-items: center; align-content: start; gap: 5px;
     width: 93%; max-width: 176px; padding: 8px 4px 10px; cursor: pointer;
-    font-size: clamp(12px, 1.6vw, 15px); font-weight: 500; line-height: 1.35;
+    min-height: 44px; font-size: 14px; font-weight: 500; line-height: 1.35;
     color: var(--ink); background: var(--plot); border: 1px solid color-mix(in srgb, var(--leaf) 55%, transparent); border-radius: 7px;
   }
   .mc-farm button:hover { border-color: var(--ink); }
-  .mc-farm button[aria-pressed="true"] { outline: 2px solid var(--vector); outline-offset: 2px; }
-  .mc-farm button:focus-visible { box-shadow: inset 0 0 0 2px var(--leaf); }
+  .mc-farm button[aria-pressed="true"] { border-color: var(--vector); outline: 2px solid var(--vector); outline-offset: 2px; }
+  .mc-farm button:focus-visible { outline: 3px solid var(--leaf); outline-offset: 4px; }
   .mc-farm button span { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: center; gap: 2px 6px; }
   .mc-farm button svg { width: 77%; max-width: 114px; display: block; }
   .mc-farm .mc-join, .mc-farm button:last-child { grid-column: 1 / -1; }
   .mc-farm button:last-child { width: 46.5%; }
   .farm b { color: var(--vector); }
-  .mc-detail { padding: 16px 18px 18px; min-height: 7.5em; font-size: 16px; }
+  .mc-detail { padding: 16px 18px 18px; min-height: 8.1em; font-size: 16px; }
   .mc-detail p { margin: 4px 0 0; text-wrap: pretty; }
   @media (max-height: 580px) { .farm { position: static; } }
+  @media (max-height: 680px), (max-width: 540px) {
+    .mc-farm { padding: 14px 3%; }
+    .mc-farm button { font-size: 13px; padding-block: 6px; }
+    .mc-farm button svg { max-width: 82px; }
+    .mc-detail { font-size: 15px; padding: 12px 14px; }
+    .farm figcaption { padding: 10px 14px; }
+  }
+  @media (max-height: 480px) and (min-width: 541px) {
+    .farm { display: grid; grid-template-columns: 52% 1fr; align-items: center; }
+    .farm figcaption { grid-column: 1 / -1; }
+    .mc-farm button svg { max-width: 68px; }
+  }
 </style>
 <style>
   /* Hero motif, version C of the animations review (docs/prototypes/archive/animations-review). */
@@ -80,7 +93,8 @@
 <body>
 <div class="band" data-brand="mengo"><div class="page">
   <nav class="top" aria-label="Site">
-    <a class="back" href="../../#work"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H2M6 3L2 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>All systems</a>
+    <a class="author" href="../../">Joel Lee</a>
+    <a class="back" href="../../#work"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H2M6 3L2 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>All work</a>
   </nav>
   <div class="hero">
     <header class="intro">
@@ -95,6 +109,15 @@
 
 <div class="page">
   <main class="cs">
+    <div class="text">
+      <section aria-labelledby="why-i-split-the-work-into-tickets">
+        <h2 id="why-i-split-the-work-into-tickets">Why I split the work into tickets</h2>
+        <p>I wanted to give the agent a fresh start without having to explain the feature all over again.</p>
+        <p>So I write a spec describing how the feature should work and break it into smaller tickets. Each ticket covers one task and spells out how to tell when it’s done.</p>
+        <p>Mengo starts a fresh session for each agent with the full spec and one assignment. That keeps earlier conversations out of the agent’s context window, the space it has to work with at any one time. If a detail is unclear, the agent can check what I wrote.</p>
+      </section>
+    </div>
+
     <figure class="fig farm">
       <figcaption><strong>Mengo Farm</strong><span>Interactive illustration</span></figcaption>
       <svg class="mc-defs" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
@@ -180,7 +203,7 @@
           </svg>
         </button>
       </div>
-      <div class="mc-detail" id="mc-detail" aria-live="polite">
+      <div class="mc-detail" id="mc-detail" aria-live="polite" aria-atomic="true">
         <div data-info="1"><b>#1 · Implementer</b><p>This agent is writing code for one ticket. I can follow the conversation or send it a clarification while it works.</p></div>
         <div data-info="2" hidden><b>#2 · Reviewer</b><p>A second agent checks the change against this ticket’s requirements in a fresh session. It can fix problems it finds.</p></div>
         <div data-info="3" hidden><b>#3 · Waiting for #1 and #2</b><p>This ticket needs both changes. Mengo starts it when both tickets are accepted and an agent is available.</p></div>
@@ -188,13 +211,6 @@
     </figure>
 
     <div class="text">
-      <section aria-labelledby="why-i-split-the-work-into-tickets">
-        <h2 id="why-i-split-the-work-into-tickets">Why I split the work into tickets</h2>
-        <p>I wanted to give the agent a fresh start without having to explain the feature all over again.</p>
-        <p>So I write a spec describing how the feature should work and break it into smaller tickets. Each ticket covers one task and spells out how to tell when it’s done.</p>
-        <p>Mengo starts a fresh session for each agent with the full spec and one assignment. That keeps earlier conversations out of the agent’s context window, the space it has to work with at any one time. If a detail is unclear, the agent can check what I wrote.</p>
-      </section>
-
       <section aria-labelledby="how-i-follow-the-work">
         <h2 id="how-i-follow-the-work">How I follow the work</h2>
         <p>When I write the tickets, I mark which ones depend on each other. Mengo can run independent tickets at the same time. Each gets its own Git worktree, a separate copy of the project where the agent can edit files without overwriting another agent’s work.</p>
@@ -220,17 +236,23 @@
     <nav aria-label="Footer">
       <a href="https://www.linkedin.com/in/joellee3433b221a" rel="noopener">LinkedIn</a>
       <a href="mailto:cryptic912@gmail.com">Email</a>
-      <a href="../../#work">All systems</a>
+      <a href="../../#work">All work</a>
     </nav>
   </footer>
 </div>
+<script src="../case-study.js"></script>
 <script>
 const plots = document.querySelectorAll('.mc-farm button');
 const details = document.querySelectorAll('.mc-detail [data-info]');
+function selectTicket(id) {
+  plots.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.plot === id)));
+  details.forEach(detail => { detail.hidden = detail.dataset.info !== id; });
+}
+if (history.state?.ticket) selectTicket(history.state.ticket);
 plots.forEach((plot) => {
   plot.addEventListener('click', () => {
-    plots.forEach((button) => button.setAttribute('aria-pressed', String(button === plot)));
-    details.forEach((detail) => { detail.hidden = detail.dataset.info !== plot.dataset.plot; });
+    selectTicket(plot.dataset.plot);
+    reveal(plot, document.querySelector('.mc-detail'));
   });
 });
 </script>

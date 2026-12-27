@@ -13,6 +13,7 @@
 <meta property="og:image:alt" content="Joel Lee, Data Analyst, Applied AI &amp; ML, Singapore. I ask people what slows them down. Then I build tools that make their work easier.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="../../site.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../site.css">
 <link rel="stylesheet" href="../case-study.css">
@@ -46,7 +47,8 @@
 <body>
 <div class="band"><div class="page">
   <nav class="top" aria-label="Site">
-    <a class="back" href="../../#work"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H2M6 3L2 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>All systems</a>
+    <a class="author" href="../../">Joel Lee</a>
+    <a class="back" href="../../#work"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H2M6 3L2 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>All work</a>
   </nav>
   <div class="hero">
     <header class="intro">
@@ -76,7 +78,16 @@
 
 <div class="page">
   <main class="cs">
-    <figure class="fig">
+    <div class="text">
+      <section data-nodes="langfuseapp ragapp llamaswap codeassist podman embed rerank coder" aria-labelledby="what-i-moved-onto-our-hardware">
+        <h2 id="what-i-moved-onto-our-hardware">What I moved onto our hardware</h2>
+        <p>I chose two small models that could run quickly on one GPU. One helps find passages with a <span class="term" data-node="embed">similar meaning</span> to the question. The other <span class="term" data-node="rerank">ranks them by relevance</span>. We now run both on company hardware without paying an outside provider for each call.</p>
+        <p>I used <span class="term" data-node="podman">vLLM</span> to run the models and <span class="term" data-node="llamaswap">llama-swap</span> to give our apps a single address for all of them. I can point my <span class="term" data-node="codeassist coder">coding assistant</span> at that same address when I want help understanding a function or making a small edit.</p>
+      </section>
+    </div>
+
+    <figure class="fig diagram">
+      <figcaption id="pan-hint">Scroll sideways to see the whole figure.</figcaption>
       <div class="frame">
         <svg viewBox="0 0 652 540" role="img" aria-labelledby="arch-title">
           <title id="arch-title">Architecture: the Agentic RAG assistant, a self-hosted Langfuse assistant and an IDE coding assistant call one OpenAI-compatible endpoint, run by llama-swap, which starts vLLM containers in Podman on a local GPU on demand. The containers serve an embedding model, a reranker and a local coding agent. The research assistant starts loading the models when it opens. Loading can take up to a minute. Answer generation and the LLM judge stay on an external API.</title>
@@ -101,16 +112,9 @@
           <g class="node" data-node="coder"><rect x="304" y="424" width="128" height="84"/><text class="t" x="316" y="449">Coding agent</text><text class="s" x="316" y="470">Local; simple,</text><text class="s" x="316" y="486">repetitive tasks</text></g>
         </svg>
       </div>
-      <figcaption></figcaption>
     </figure>
 
     <div class="text">
-      <section data-nodes="langfuseapp ragapp llamaswap codeassist podman embed rerank coder" aria-labelledby="what-i-moved-onto-our-hardware">
-        <h2 id="what-i-moved-onto-our-hardware">What I moved onto our hardware</h2>
-        <p>I chose two small models that could run quickly on one GPU. One helps find passages with a <span class="term" data-node="embed">similar meaning</span> to the question. The other <span class="term" data-node="rerank">ranks them by relevance</span>. We now run both on company hardware without paying an outside provider for each call.</p>
-        <p>I used <span class="term" data-node="podman">vLLM</span> to run the models and <span class="term" data-node="llamaswap">llama-swap</span> to give our apps a single address for all of them. I can point my <span class="term" data-node="codeassist coder">coding assistant</span> at that same address when I want help understanding a function or making a small edit.</p>
-      </section>
-
       <section data-nodes="ragapp warmup llamaswap embed rerank" aria-labelledby="why-i-start-loading-the-models-early">
         <h2 id="why-i-start-loading-the-models-early">Why I start loading the models early</h2>
         <p>Loading a model from scratch could take up to a minute. I didn’t want someone to spend that time staring at a question they’d just typed.</p>
@@ -134,12 +138,11 @@
     <nav aria-label="Footer">
       <a href="https://www.linkedin.com/in/joellee3433b221a" rel="noopener">LinkedIn</a>
       <a href="mailto:cryptic912@gmail.com">Email</a>
-      <a href="../../#work">All systems</a>
+      <a href="../../#work">All work</a>
       <button class="theme" type="button" id="theme"></button>
     </nav>
   </footer>
 </div>
-<script src="../../theme.js"></script>
 <script src="../case-study.js"></script>
 </body>
 </html>

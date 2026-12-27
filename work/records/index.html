@@ -13,13 +13,14 @@
 <meta property="og:image:alt" content="Joel Lee, Data Analyst, Applied AI &amp; ML, Singapore. I ask people what slows them down. Then I build tools that make their work easier.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="../../site.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../site.css">
 <link rel="stylesheet" href="../case-study.css">
 <style>
   /* Time chart drawn inside the pinned figure */
   .chart .ct { fill: var(--ink); font-size: 15px; font-weight: 700; }
-  .chart .cs { fill: var(--ink-3); font-size: 12.5px; }
+  .chart .cs { fill: var(--ink-3); font-size: 13.5px; }
   .chart .lab { fill: var(--ink); font-size: 14px; font-weight: 500; }
   .chart .axis { stroke: var(--ink-3); stroke-width: 1; fill: none; }
   .chart .grid { stroke: var(--hair); stroke-width: 1; stroke-dasharray: 3 3; }
@@ -27,7 +28,7 @@
   .chart .range { fill: var(--vector); }
   .chart .after .lab { fill: var(--vector); }
   .sep { stroke: var(--hair); stroke-width: 1; }
-  .sub { fill: var(--ink-3); font-size: 12.5px; }
+  .sub { fill: var(--ink-3); font-size: 13.5px; }
 </style>
 <style>
   /* Hero motif, version B of the animations review (docs/prototypes/archive/animations-review). */
@@ -53,12 +54,13 @@
 <body>
 <div class="band"><div class="page">
   <nav class="top" aria-label="Site">
-    <a class="back" href="../../#work"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H2M6 3L2 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>All systems</a>
+    <a class="author" href="../../">Joel Lee</a>
+    <a class="back" href="../../#work"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H2M6 3L2 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>All work</a>
   </nav>
   <div class="hero">
     <header class="intro">
       <h1>From 50 spreadsheets to one search</h1>
-      <p class="lede">My colleagues knew which products they wanted to compare. What they didn’t always know was which spreadsheet to open. I built a search app that brought a typical comparison down from an estimated hour to 5–15 minutes.</p>
+      <p class="lede">My colleagues knew which products they wanted to compare. What they didn’t always know was which spreadsheet to open. I built a search app that brought a typical comparison down from an estimated hour to <span class="duration">5–15 minutes</span>.</p>
     </header>
     <div class="motif motif-records-b" aria-hidden="true"><svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
   <text class="row m-fade" x="130" y="58" text-anchor="middle" style="--d:40">Before</text>
@@ -77,7 +79,16 @@
 
 <div class="page">
   <main class="cs">
-    <figure class="fig">
+    <div class="text">
+      <section data-nodes="before sources schema app" aria-labelledby="what-people-needed-to-compare">
+        <h2 id="what-people-needed-to-compare">What people needed to compare</h2>
+        <p>When I interviewed the people who used these records, I learned that finding a product was only the first step. They wanted to follow it over time and compare results across projects and regions.</p>
+        <p>That shaped how I organized the data. I moved <span class="term" data-node="sources">50 Excel datasets</span> into <span class="term" data-node="schema">13 linked tables</span> in PostgreSQL, then built a comparison page that shows a product’s history in one place.</p>
+      </section>
+    </div>
+
+    <figure class="fig diagram">
+      <figcaption id="pan-hint">Scroll sideways to see the whole figure.</figcaption>
       <div class="frame">
         <svg viewBox="0 0 652 680" role="img" aria-labelledby="fig-title">
           <title id="fig-title">Finding and comparing records took an estimated hour before the platform and takes 5 to 15 minutes with it. 50 Excel datasets go through staging tables with cleaning and consistency checks into a PostgreSQL schema of 13 tables, reached through controlled accounts and pooled connections by a search app for non-technical users.</title>
@@ -128,16 +139,9 @@
           <g class="node" data-node="users"><rect x="476" y="578" width="160" height="52"/><text class="t" x="488" y="600">Users</text></g>
         </svg>
       </div>
-      <figcaption></figcaption>
     </figure>
 
     <div class="text">
-      <section data-nodes="before sources schema app" aria-labelledby="what-people-needed-to-compare">
-        <h2 id="what-people-needed-to-compare">What people needed to compare</h2>
-        <p>When I interviewed the people who used these records, I learned that finding a product was only the first step. They wanted to follow it over time and compare results across projects and regions.</p>
-        <p>That shaped how I organized the data. I moved <span class="term" data-node="sources">50 Excel datasets</span> into <span class="term" data-node="schema">13 linked tables</span> in PostgreSQL, then built a comparison page that shows a product’s history in one place.</p>
-      </section>
-
       <section data-nodes="sources staging schema" aria-labelledby="why-i-added-an-extra-step">
         <h2 id="why-i-added-an-extra-step">Why I added an extra step</h2>
         <p>An error in one spreadsheet could now turn up in everyone’s comparisons. I wanted to catch it before it reached the shared database.</p>
@@ -154,7 +158,8 @@
 
   <nav class="next" aria-label="Next case study">
     <span>Next</span>
-    <a href="../mengo/">Mengo <svg width="20" height="20" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <a href="../mengo/">How much of software delivery can run without me? <svg width="20" height="20" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <span class="credit">Mengo · Personal project</span>
   </nav>
 
   <footer>
@@ -162,12 +167,11 @@
     <nav aria-label="Footer">
       <a href="https://www.linkedin.com/in/joellee3433b221a" rel="noopener">LinkedIn</a>
       <a href="mailto:cryptic912@gmail.com">Email</a>
-      <a href="../../#work">All systems</a>
+      <a href="../../#work">All work</a>
       <button class="theme" type="button" id="theme"></button>
     </nav>
   </footer>
 </div>
-<script src="../../theme.js"></script>
 <script src="../case-study.js"></script>
 </body>
 </html>

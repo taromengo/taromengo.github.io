@@ -13,12 +13,13 @@
 <meta property="og:image:alt" content="Joel Lee, Data Analyst, Applied AI &amp; ML, Singapore. I ask people what slows them down. Then I build tools that make their work easier.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="../../site.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../site.css">
 <link rel="stylesheet" href="../case-study.css">
 <style>
-  .fig .proto { fill: var(--ink); font-size: 12.5px; font-weight: 700; letter-spacing: 0.12em; }
-  .fig .proto-note { fill: var(--ink-3); font-size: 12.5px; }
+  .fig .proto { fill: var(--ink); font-size: 13.5px; font-weight: 700; letter-spacing: 0.12em; }
+  .fig .proto-note { fill: var(--ink-3); font-size: 13.5px; }
   .fig .proto-frame { fill: none; stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 4 3; }
   .fig .grid { fill: none; stroke: var(--hair); stroke-width: 1; }
   .fig .lit .grid { stroke: var(--vector); stroke-opacity: 0.35; }
@@ -46,7 +47,8 @@
 <body>
 <div class="band"><div class="page">
   <nav class="top" aria-label="Site">
-    <a class="back" href="../../#work"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H2M6 3L2 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>All systems</a>
+    <a class="author" href="../../">Joel Lee</a>
+    <a class="back" href="../../#work"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H2M6 3L2 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>All work</a>
   </nav>
   <div class="hero">
     <header class="intro">
@@ -54,8 +56,8 @@
       <p class="used">Prototype · Research Technologist rotation</p>
       <p class="lede">We knew what we wanted from the product. The harder question was which combination of ingredients to try first. I built a prototype to see whether past trials could help us choose.</p>
     </header>
-    <div class="motif motif-formulation-b" aria-hidden="true"><svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
-  <text class="proto m-fade" x="16" y="22" style="--d:0">prototype</text>
+    <div class="motif motif-formulation-b" role="img" aria-label="Illustrative profiles · One formula tested"><svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
+  <text class="proto m-fade" x="16" y="22" style="--d:0">Illustrative profiles · One formula tested</text>
   <polygon class="ring m-fade" points="240.0,114.0 285.3,132.7 304.0,178.0 285.3,223.3 240.0,242.0 194.7,223.3 176.0,178.0 194.7,132.7" style="--d:0"/><polygon class="ring m-fade" points="240.0,50.0 330.5,87.5 368.0,178.0 330.5,268.5 240.0,306.0 149.5,268.5 112.0,178.0 149.5,87.5" style="--d:0"/><g transform="translate(240 178) rotate(-90)"><line class="spoke m-draw" x1="0" y1="0" x2="128" y2="0" style="--d:60"/></g><g transform="translate(240 178) rotate(-45)"><line class="spoke m-draw" x1="0" y1="0" x2="128" y2="0" style="--d:90"/></g><g transform="translate(240 178) rotate(0)"><line class="spoke m-draw" x1="0" y1="0" x2="128" y2="0" style="--d:120"/></g><g transform="translate(240 178) rotate(45)"><line class="spoke m-draw" x1="0" y1="0" x2="128" y2="0" style="--d:150"/></g><g transform="translate(240 178) rotate(90)"><line class="spoke m-draw" x1="0" y1="0" x2="128" y2="0" style="--d:180"/></g><g transform="translate(240 178) rotate(135)"><line class="spoke m-draw" x1="0" y1="0" x2="128" y2="0" style="--d:210"/></g><g transform="translate(240 178) rotate(180)"><line class="spoke m-draw" x1="0" y1="0" x2="128" y2="0" style="--d:240"/></g><g transform="translate(240 178) rotate(225)"><line class="spoke m-draw" x1="0" y1="0" x2="128" y2="0" style="--d:270"/></g>
   <polygon class="target m-fade" points="240.0,78.2 296.1,121.9 350.1,178.0 289.8,227.8 240.0,267.6 164.9,253.1 163.2,178.0 173.0,111.0" style="--d:520"/>
   <polygon class="sug" points="240.0,83.3 299.7,118.3 343.7,178.0 293.4,231.4 240.0,263.8 162.2,255.8 167.0,178.0 176.6,114.6"/>
@@ -68,13 +70,22 @@
 
 <div class="page">
   <main class="cs">
-    <figure class="fig">
+    <div class="text">
+      <section data-nodes="data agg tech" aria-labelledby="more-inputs-than-trials">
+        <h2 id="more-inputs-than-trials">More inputs than trials</h2>
+        <p>I had <span class="term" data-node="data">100 inputs</span> and only 40 past trials. A model could fit those trials closely and still do a poor job of predicting the next one.</p>
+        <p>I asked <span class="term" data-node="tech">domain experts</span> which ingredients played similar roles and <span class="term" data-node="agg">grouped them together</span>. That gave the model fewer inputs to learn from. It also meant the model could miss differences between ingredients in the same group.</p>
+      </section>
+    </div>
+
+    <figure class="fig diagram">
+      <figcaption id="pan-hint">Scroll sideways to see the whole figure.</figcaption>
       <div class="frame">
         <svg viewBox="0 0 652 800" role="img" aria-labelledby="flow-title">
-          <title id="flow-title">Prototype flow: 40 data points with 100 features each, more features than data points. Ingredients with similar functional roles are grouped into fewer features, with advice from domain experts. Random Forest regression predicts eight target attributes and is checked with leave-one-out cross-validation. NSGA-II searches for a formulation that balances the targets and suggests a starting formulation. One bench test found the measured profile broadly similar to the prediction, with differences consistent with the model's expected error.</title>
+          <title id="flow-title">Prototype flow: 40 data points with 100 features each, more features than data points. Ingredients with similar functional roles are grouped into fewer features, with advice from domain experts. Random Forest regression predicts eight target attributes and is checked with leave-one-out cross-validation. NSGA-II searches for a formulation that balances the targets and suggests a starting formulation. One bench test found the measured profile broadly similar to the prediction. One test cannot establish how well the model performs in general.</title>
 
           <text class="proto" x="8" y="20">PROTOTYPE</text>
-          <text class="proto-note" x="100" y="20">Proof of concept, not a production model</text>
+          <text class="proto-note" x="124" y="20">Proof of concept, not a production model</text>
           <rect class="proto-frame" x="8" y="30" width="636" height="758"/>
 
           <g class="edge" data-link="data agg"><path d="M240 244V272"/><path class="head" d="M235.5 272L240 280L244.5 272Z"/></g>
@@ -107,19 +118,12 @@
           <g class="node" data-node="loocv"><rect x="472" y="392" width="160" height="76"/><text class="t" x="484" y="417">Leave-one-out CV</text><text class="s" x="484" y="438">Each point held out</text><text class="s" x="484" y="454">once and predicted</text></g>
           <g class="node" data-node="nsga"><rect x="40" y="488" width="400" height="60"/><text class="t" x="56" y="513">NSGA-II search</text><text class="s" x="56" y="534">Multi-objective search that balances the eight targets</text></g>
           <g class="node" data-node="suggestion"><rect x="40" y="584" width="400" height="60"/><text class="t" x="56" y="609">Suggested starting formulation</text><text class="s" x="56" y="630">One formula chosen from five candidates</text></g>
-          <g class="node" data-node="bench"><rect x="40" y="680" width="400" height="92"/><text class="t" x="56" y="705">One bench test</text><text class="s" x="56" y="726">Measured profile broadly similar to the prediction</text><text class="s" x="56" y="742">Differences consistent with the model’s expected error</text><text class="s" x="56" y="758">One test, so not general validation</text></g>
+          <g class="node" data-node="bench"><rect x="40" y="680" width="400" height="92"/><text class="t" x="56" y="705">One bench test</text><text class="s" x="56" y="726">Measured profile broadly similar to the prediction</text><text class="s" x="56" y="742">One of five candidate formulas tested</text><text class="s" x="56" y="758">More trials would be needed to assess performance</text></g>
         </svg>
       </div>
-      <figcaption></figcaption>
     </figure>
 
     <div class="text">
-      <section data-nodes="data agg tech" aria-labelledby="more-inputs-than-trials">
-        <h2 id="more-inputs-than-trials">More inputs than trials</h2>
-        <p>I had <span class="term" data-node="data">100 inputs</span> and only 40 past trials. A model could fit those trials closely and still do a poor job of predicting the next one.</p>
-        <p>I asked <span class="term" data-node="tech">domain experts</span> which ingredients played similar roles and <span class="term" data-node="agg">grouped them together</span>. That gave the model fewer inputs to learn from. It also meant the model could miss differences between ingredients in the same group.</p>
-      </section>
-
       <section data-nodes="rf loocv" aria-labelledby="how-i-tested-the-predictions">
         <h2 id="how-i-tested-the-predictions">How I tested the predictions</h2>
         <p>I trained <span class="term" data-node="rf">Random Forest</span> models to predict eight product attributes. I needed a way to test them without setting aside a large share of the data.</p>
@@ -144,12 +148,11 @@
     <nav aria-label="Footer">
       <a href="https://www.linkedin.com/in/joellee3433b221a" rel="noopener">LinkedIn</a>
       <a href="mailto:cryptic912@gmail.com">Email</a>
-      <a href="../../#work">All systems</a>
+      <a href="../../#work">All work</a>
       <button class="theme" type="button" id="theme"></button>
     </nav>
   </footer>
 </div>
-<script src="../../theme.js"></script>
 <script src="../case-study.js"></script>
 </body>
 </html>
