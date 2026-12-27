@@ -26,6 +26,7 @@ h1, h2, p { margin: 0; }
 .mast a:hover { text-decoration-color: var(--band-fg); }
 .hero { display: grid; grid-template-columns: 1.07fr 1fr; gap: clamp(32px, 5vw, 66px); align-items: center; padding: clamp(28px, 3vw, 44px) 0; }
 .hero h1 { font-size: clamp(36px, 5.1vw, 66px); font-weight: 800; line-height: 0.99; letter-spacing: -0.035em; text-wrap: balance; }
+.hero .does { margin-top: 22px; max-width: 30em; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.4; color: var(--band-muted); text-wrap: pretty; }
 
 .featured a { display: grid; grid-template-columns: clamp(34px, 4vw, 52px) 1fr; align-items: center; gap: 15px; padding: 19px 0; text-decoration: none; }
 .featured a + a { border-top: 1px solid var(--band-faint); }
@@ -50,9 +51,12 @@ h1, h2, p { margin: 0; }
 .more nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4vw; }
 .more a { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid var(--hair); min-height: 48px; padding: 12px 0; font-weight: 500; text-decoration: none; }
 .more a::after { content: ""; flex: none; width: 7px; height: 7px; margin-right: 4px; border-top: 1.5px solid; border-right: 1.5px solid; transform: rotate(45deg); }
-.more a:is(:hover, :focus-visible) { text-decoration: underline 1px var(--vector); }
+.more small { display: block; margin-top: 2px; font-size: 15px; font-weight: 400; line-height: 1.4; color: var(--ink-2); }
+.more a:is(:hover, :focus-visible) b { text-decoration: underline 1px var(--vector); }
 
-.reach { padding-top: 56px; }
+.more b { font-weight: 500; }
+
+.reach { padding-top: 56px; max-width: 42em; text-wrap: pretty; }
 
 @media (min-width: 521px) {
   footer { padding-top: 48px; }
@@ -82,6 +86,7 @@ h1, h2, p { margin: 0; }
   .mast { padding-top: 16px; }
   .mast span { display: block; font-size: 14px; }
   .hero { padding-top: 20px; }
+  .hero .does { margin-top: 14px; font-size: 16px; }
   .featured a:first-child strong { font-size: clamp(21px, 5.85vw, 23px); }
   .featured small { font-size: 15px; }
   .read { margin-top: 8px; }
@@ -101,12 +106,15 @@ h1, h2, p { margin: 0; }
   <header class="mast"><p><b>Joel Lee</b><span>Data Analyst, Applied AI &amp; ML · Singapore</span></p>
     <nav aria-label="Site"><a href="#work">Work</a><a href="https://www.linkedin.com/in/joellee3433b221a" rel="noopener">LinkedIn</a><a href="mailto:cryptic912@gmail.com">Email</a></nav></header>
   <div class="hero">
-    <h1>I ask people what slows them down. Then I build tools that make their work easier.</h1>
+    <div>
+      <h1>I ask people what slows them down. Then I build tools that make their work easier.</h1>
+      <p class="does">I build and support LLM, RAG and data applications for teams across APAC, using Python and SQL.</p>
+    </div>
     <nav class="featured" id="work" tabindex="-1" aria-label="Featured work">
       <a href="work/rag/">
         <span class="point" aria-hidden="true"></span>
         <span><strong>Why I removed an AI agent from our research assistant</strong>
-          <small>It made researchers wait longer. My tests showed it didn’t help the assistant find better sources.</small>
+          <small>I built a RAG assistant that searches 800+ pages of technical literature. The extra agent made researchers wait longer, and my tests showed it didn’t help find better sources.</small>
           <span class="read">Read the case study</span></span>
       </a>
       <a href="work/records/">
@@ -127,23 +135,23 @@ h1, h2, p { margin: 0; }
 <section class="page more" aria-labelledby="more">
   <h2 id="more">More work</h2>
   <nav aria-labelledby="more">
-    <a href="work/room/">You don’t need Jarvis to open a website</a>
-    <a href="work/nlp/">Reviewing 4,000 survey answers across languages</a>
-    <a href="work/platform/">One sign-in for 15+ analytics apps</a>
-    <a href="work/gpu/">Which AI models are worth paying for?</a>
-    <a href="work/formulation/">What can 40 trials tell us about a new formula?</a>
+    <a href="work/room/"><span><b>You don’t need Jarvis to open a website</b> <small>Software for a six-screen table used in client demos</small></span></a>
+    <a href="work/nlp/"><span><b>Reviewing 4,000 survey answers across languages</b> <small>Translation and sentiment analysis for market insights</small></span></a>
+    <a href="work/platform/"><span><b>One sign-in for 15+ analytics apps</b> <small>The platform that hosts our internal apps</small></span></a>
+    <a href="work/gpu/"><span><b>Which AI models are worth paying for?</b> <small>Open-weight models on our own GPU server</small></span></a>
+    <a href="work/formulation/"><span><b>What can 40 trials tell us about a new formula?</b> <small>A machine learning prototype for choosing what to test first</small></span></a>
   </nav>
 </section>
 </main>
 
 <div class="page">
-  <p class="reach">Always happy for a <a href="https://www.linkedin.com/in/joellee3433b221a" rel="noopener">chat</a>.</p>
+  <p class="reach">I’m open to Applied AI Engineer, AI Solutions Engineer and Data Scientist roles across industries where I can work directly with users. Always happy for a <a href="https://www.linkedin.com/in/joellee3433b221a" rel="noopener">chat</a>.</p>
 
   <footer>
     <span>Joel Lee · Singapore</span>
     <nav aria-label="Footer">
       <a href="https://www.linkedin.com/in/joellee3433b221a" rel="noopener">LinkedIn</a>
-      <a href="mailto:cryptic912@gmail.com">Email</a>
+      <a href="mailto:cryptic912@gmail.com">cryptic912@gmail.com</a>
       <button class="theme" type="button" id="theme"></button>
     </nav>
   </footer>

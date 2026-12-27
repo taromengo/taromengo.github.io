@@ -103,6 +103,7 @@ svg text { font-family: "Schibsted Grotesk", system-ui, sans-serif; }
 .next a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--vector); }
 .next svg { flex: none; transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1); }
 .next a:hover svg { transform: translateX(3px); }
+.reach { margin: 0; padding-top: 48px; }
 
 @media (prefers-reduced-motion: reduce) {
   .node rect, .edge path, .node .t, .back svg, .next svg { transition: none; }
@@ -110,7 +111,7 @@ svg text { font-family: "Schibsted Grotesk", system-ui, sans-serif; }
 }
 
 @media (min-width: 660px) {
-  footer { padding-top: 96px; }
+  footer { padding-top: 48px; }
 }
 @media (max-width: 1179px) {
   main.cs { display: block; max-width: 704px; margin-inline: auto; }
@@ -118,7 +119,7 @@ svg text { font-family: "Schibsted Grotesk", system-ui, sans-serif; }
   .text section { padding-top: 44px; }
   .fig { position: static; margin-top: 28px; }
   .term { text-decoration: none; }
-  .next, footer { max-width: 704px; margin-inline: auto; }
+  .next, .reach, footer { max-width: 704px; margin-inline: auto; }
 }
 @media (max-width: 900px) {
   .hero { grid-template-columns: minmax(0, 1fr); padding: 24px 0 36px; row-gap: 24px; }
