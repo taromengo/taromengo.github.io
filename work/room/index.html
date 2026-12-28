@@ -237,10 +237,10 @@ const screens = {
 const examples = [
   ['open', 'A fixed rule matched, so the site opened. No model was involved.'],
   ['mirror', 'A fixed rule matched, so people on the other side now see the same site, facing them. No model was involved.'],
-  ['ask', 'No rule matched. The small model found a likely action. Did you mean “open the site on screen 3”?',
+  ['ask', 'No rule matched. A small model found a likely action. Did you mean “open the site on screen 3”?',
     ['Yes', 'open', 'You said yes, so the site opened.'],
     ['No', 'idle', 'You said no, so nothing opened.']],
-  ['open', 'The larger model reads the page and describes it. “A page with a picture and three lines of text.”'],
+  ['open', 'A larger model reads the page and describes it. “A page with a picture and three lines of text.”'],
   ['open', 'This goes to the larger model. Can it click around the site to find the page?',
     ['Yes', 'explore', 'It’s looking for the contact page. Tap screen 3 to stop it.',
       ['Stop', 'stopped', 'You stopped it, so the page stays as it is.']],
